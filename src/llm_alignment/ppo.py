@@ -16,6 +16,7 @@ from .baseline import load_model, instruction_eval
 from .data import instruction_splits
 from .lora import fingerprint
 from .reward import load_reward
+from .rl_metrics import rl_payload
 from .rollout import action_logps, generate_batch, pack, terminal_rewards, task_eval
 
 
@@ -149,6 +150,7 @@ def run(source, *, iterations=60,batch=16,epochs=2,max_new=8,lr=.0003,kl_beta=.0
             curve.append({"iteration":step,**val})
             if val["mean_oracle_reward"]>best_score:
                 best_score,best_step,best=val["mean_oracle_reward"],step,copy.deepcopy(actor.state_dict())
+    memory=rl_payload(actor,optimizer,reference,rollout,reward_model)
     final_policy_changed=fingerprint(actor.policy)!=source_hash
     actor.load_state_dict(best)
     selected_policy_changed=fingerprint(actor.policy)!=source_hash
@@ -186,6 +188,7 @@ def run(source, *, iterations=60,batch=16,epochs=2,max_new=8,lr=.0003,kl_beta=.0
             "selection":{"best_iteration":best_step,"validation_oracle_reward":best_score},
             "sft_test":test(reference),"ppo_test":test(actor.policy),
             "validation_curve":curve,"training_history":history,"training_seconds":elapsed,
+            "tensor_payload":memory,"trainable_parameters":sum(p.numel() for p in actor.parameters()),
             "rollouts_per_second":iterations*batch/elapsed,
             "checks":{"source_unchanged":True,"reference_unchanged":True,
                       "reward_unchanged":True if reward_model is not None else None,"checkpoint_reload_exact":reloaded,

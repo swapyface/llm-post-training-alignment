@@ -52,3 +52,12 @@ jobs:
         with:
           name: ppo-${{ matrix.python-version }}
           path: results/ppo.json
+      - name: GRPO smoke and matched comparison
+        run: llm-align-grpo --sft results/sft/sft-full.pt --iterations 3 --groups 2 --group-size 2 --epochs 2 --eval-every 1 --checkpoint results/grpo.pt --output results/grpo.json --ppo-report results/ppo.json --comparison-output results/rl-comparison.json
+      - name: Upload GRPO reports
+        uses: actions/upload-artifact@v4
+        with:
+          name: grpo-${{ matrix.python-version }}
+          path: |
+            results/grpo.json
+            results/rl-comparison.json

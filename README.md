@@ -1,6 +1,6 @@
 # LLM Post-Training & Alignment Framework
 
-A CPU-first experimental PyTorch framework for studying instruction tuning, preference learning and alignment. v0.5 includes a deterministic causal-decoder baseline, supervised fine-tuning (SFT), low-rank adaptation (LoRA), pairwise preference reward modeling, Direct Preference Optimization (DPO), and online Proximal Policy Optimization (PPO) implemented directly in PyTorch. It is not a pretrained general-purpose LLM. Group Relative Policy Optimization (GRPO) is planned.
+A CPU-first experimental PyTorch framework for studying instruction tuning, preference learning and alignment. v0.6 includes a deterministic causal-decoder baseline, supervised fine-tuning (SFT), low-rank adaptation (LoRA), pairwise preference reward modeling, Direct Preference Optimization (DPO), online Proximal Policy Optimization (PPO), and Group Relative Policy Optimization (GRPO) implemented directly in PyTorch. It is not a pretrained general-purpose LLM. Comparative reward-hacking analysis is planned.
 
 ## Run
 
@@ -13,6 +13,7 @@ llm-align-sft --base checkpoints/base.pt --steps 200 --batch 8 --eval-every 20 -
 llm-align-reward --sft checkpoints/sft/sft-full.pt --steps 200 --batch 16 --checkpoint checkpoints/reward.pt --output results/reward.json
 llm-align-dpo --sft checkpoints/sft/sft-full.pt --steps 200 --batch 16 --checkpoint checkpoints/dpo.pt --output results/dpo.json
 llm-align-ppo --sft checkpoints/sft/sft-full.pt --iterations 60 --batch 16 --checkpoint checkpoints/ppo.pt --output results/ppo.json
+llm-align-grpo --sft checkpoints/sft/sft-full.pt --iterations 60 --groups 4 --group-size 4 --checkpoint checkpoints/grpo.pt --output results/grpo.json --ppo-report results/ppo.json --comparison-output results/rl-comparison.json
 ```
 
 ## Technical design
@@ -134,6 +135,35 @@ experimental result, included without test-set tuning. The run exercises
 online RL with an oracle proxy, not RL from human feedback. A learned
 reward path is implemented but not used in this reference result.
 
+## Critic-free GRPO (v0.6)
+
+[Algorithm and protocol](docs/grpo.md) · [GRPO raw report](benchmarks/grpo-cpu-reference.json) · [Matched PPO raw report](benchmarks/ppo-matched-v06.json) · [Comparison](benchmarks/rl-comparison.json)
+
+GRPO draws four completions for each of four prompts per iteration and
+normalizes terminal rewards within each group. It trains using a clipped
+surrogate with a sampled reference KL term and no learned critic. PPO and
+GRPO use the same 960-completion budget and common optimizer settings.
+
+| Metric | PPO | GRPO |
+| --- | ---: | ---: |
+| Selected iteration | 0 | 40 |
+| Validation oracle reward | 0.08333 | 0.12037 |
+| Held-out greedy exact match | 0/27 | 0/27 |
+| Held-out greedy oracle reward | 0.05556 | 0.05556 |
+| Held-out sampled oracle reward | 0.06085 | 0.04028 |
+| Held-out instruction NLL | 2.71588 | 3.03549 |
+| Trainable parameters | 84,625 | 84,576 |
+| Counted tensor payload (bytes) | 1,712,844 | 1,710,500 |
+| Training completions/s | 217.48 | 217.31 |
+
+GRPO improves validation but not held-out greedy reward; sampled quality
+worsens. 35.42% of groups have no reward variance, providing no relative
+policy signal. The tiny critic removal yields just 0.14% lower measured
+tensor payload. This is not peak RAM/GPU memory or a general speed
+comparison. Prompt draws, KL formulations and objective weighting differ;
+both runs use synthetic correctness rewards, not human feedback. See the
+protocol for measurement exclusions and interpretation.
+
 ## Roadmap
 
 | Milestone | Scope |
@@ -143,8 +173,8 @@ reward path is implemented but not used in this reference result.
 | v0.3 | Preferences and reward modeling (implemented) |
 | v0.4 | DPO (implemented) |
 | v0.5 | PPO (implemented) |
-| v0.6 | GRPO |
+| v0.6 | GRPO (implemented) |
 | v0.7 | Comparative evaluation and reward hacking experiments |
 | v1.0 | Profiling, Docker, CI and documentation |
 
-No external model, paid API or GPU required for v0.1–v0.5.
+No external model, paid API or GPU required for v0.1–v0.6.

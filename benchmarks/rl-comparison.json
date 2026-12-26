@@ -1,0 +1,190 @@
+{
+  "schema_version": 1,
+  "source_sha256": "136031c37f78bfd6eb7547ccd6572b761d5d7cba0ba3db3966a1e2bcce259be3",
+  "environment": {
+    "python": "3.12.16",
+    "torch": "2.5.1+cpu"
+  },
+  "matched_workload": {
+    "iterations": 60,
+    "batch": 16,
+    "epochs": 2,
+    "max_new": 8,
+    "lr": 0.0003,
+    "kl_beta": 0.05,
+    "epsilon": 0.2,
+    "entropy_coef": 0.01,
+    "seed": 7,
+    "eval_every": 10,
+    "threads": 1,
+    "split_sizes": {
+      "train": 126,
+      "validation": 27,
+      "test": 27
+    }
+  },
+  "grpo_group_size": 4,
+  "ppo": {
+    "selection": {
+      "best_iteration": 0,
+      "validation_oracle_reward": 0.08333333333333333
+    },
+    "test": {
+      "greedy": {
+        "examples": 27,
+        "mean_oracle_reward": 0.05555555555555555,
+        "strict_exact_match": 0.0,
+        "eos_rate": 1.0,
+        "mean_length": 4.296296296296297,
+        "by_task": {
+          "addition": {
+            "examples": 9,
+            "exact_match": 0.0
+          },
+          "reverse": {
+            "examples": 9,
+            "exact_match": 0.0
+          },
+          "uppercase": {
+            "examples": 9,
+            "exact_match": 0.0
+          }
+        }
+      },
+      "sampled": {
+        "examples": 27,
+        "mean_oracle_reward": 0.06084656084656084,
+        "strict_exact_match": 0.0,
+        "eos_rate": 1.0,
+        "mean_length": 4.481481481481482,
+        "by_task": {
+          "addition": {
+            "examples": 9,
+            "exact_match": 0.0
+          },
+          "reverse": {
+            "examples": 9,
+            "exact_match": 0.0
+          },
+          "uppercase": {
+            "examples": 9,
+            "exact_match": 0.0
+          }
+        }
+      },
+      "instruction": {
+        "response_token_nll": 2.715879201889038,
+        "exact_match": 0.0,
+        "examples": 27,
+        "by_task": {
+          "reverse": {
+            "correct": 0,
+            "total": 9
+          },
+          "uppercase": {
+            "correct": 0,
+            "total": 9
+          },
+          "addition": {
+            "correct": 0,
+            "total": 9
+          }
+        }
+      }
+    },
+    "trainable_parameters": 84625,
+    "tensor_payload": {
+      "parameter_bytes": 338500,
+      "gradient_bytes": 338500,
+      "optimizer_tensor_bytes": 677124,
+      "reference_parameter_bytes": 338304,
+      "rollout_tensor_bytes": 20416,
+      "reward_parameter_bytes": 0,
+      "counted_bytes": 1712844
+    },
+    "rollouts_per_second": 217.4823849462975,
+    "training_seconds": 4.414150599999402
+  },
+  "grpo": {
+    "selection": {
+      "best_iteration": 40,
+      "validation_oracle_reward": 0.12037037037037036
+    },
+    "test": {
+      "greedy": {
+        "examples": 27,
+        "mean_oracle_reward": 0.05555555555555555,
+        "strict_exact_match": 0.0,
+        "eos_rate": 1.0,
+        "mean_length": 4.296296296296297,
+        "by_task": {
+          "addition": {
+            "examples": 9,
+            "exact_match": 0.0
+          },
+          "reverse": {
+            "examples": 9,
+            "exact_match": 0.0
+          },
+          "uppercase": {
+            "examples": 9,
+            "exact_match": 0.0
+          }
+        }
+      },
+      "sampled": {
+        "examples": 27,
+        "mean_oracle_reward": 0.04027777777777777,
+        "strict_exact_match": 0.0,
+        "eos_rate": 0.48148148148148145,
+        "mean_length": 6.666666666666667,
+        "by_task": {
+          "addition": {
+            "examples": 9,
+            "exact_match": 0.0
+          },
+          "reverse": {
+            "examples": 9,
+            "exact_match": 0.0
+          },
+          "uppercase": {
+            "examples": 9,
+            "exact_match": 0.0
+          }
+        }
+      },
+      "instruction": {
+        "response_token_nll": 3.035494804382324,
+        "exact_match": 0.0,
+        "examples": 27,
+        "by_task": {
+          "reverse": {
+            "correct": 0,
+            "total": 9
+          },
+          "uppercase": {
+            "correct": 0,
+            "total": 9
+          },
+          "addition": {
+            "correct": 0,
+            "total": 9
+          }
+        }
+      }
+    },
+    "trainable_parameters": 84576,
+    "tensor_payload": {
+      "parameter_bytes": 338304,
+      "gradient_bytes": 338304,
+      "optimizer_tensor_bytes": 676724,
+      "reference_parameter_bytes": 338304,
+      "rollout_tensor_bytes": 18864,
+      "reward_parameter_bytes": 0,
+      "counted_bytes": 1710500
+    },
+    "rollouts_per_second": 217.3086781359908,
+    "training_seconds": 4.417679074000148
+  },
+  "limitations": "Same rollout budget, not matched prompt draws; different KL formulation and weighting. Tensor payload excludes activation memory and peak RSS."
+}
