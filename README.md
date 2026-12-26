@@ -1,6 +1,6 @@
 # LLM Post-Training & Alignment Framework
 
-A CPU-first experimental PyTorch framework for studying instruction tuning, preference learning and alignment. v0.6 includes a deterministic causal-decoder baseline, supervised fine-tuning (SFT), low-rank adaptation (LoRA), pairwise preference reward modeling, Direct Preference Optimization (DPO), online Proximal Policy Optimization (PPO), and Group Relative Policy Optimization (GRPO) implemented directly in PyTorch. It is not a pretrained general-purpose LLM. Comparative reward-hacking analysis is planned.
+A CPU-first experimental PyTorch framework for studying instruction tuning, preference learning and alignment. v0.7 includes a deterministic causal-decoder baseline, supervised fine-tuning (SFT), low-rank adaptation (LoRA), pairwise preference reward modeling, Direct Preference Optimization (DPO), online Proximal Policy Optimization (PPO), and Group Relative Policy Optimization (GRPO) implemented directly in PyTorch. It is not a pretrained general-purpose LLM. Unified evaluation and synthetic reward-misspecification audits are implemented.
 
 ## Run
 
@@ -14,6 +14,7 @@ llm-align-reward --sft checkpoints/sft/sft-full.pt --steps 200 --batch 16 --chec
 llm-align-dpo --sft checkpoints/sft/sft-full.pt --steps 200 --batch 16 --checkpoint checkpoints/dpo.pt --output results/dpo.json
 llm-align-ppo --sft checkpoints/sft/sft-full.pt --iterations 60 --batch 16 --checkpoint checkpoints/ppo.pt --output results/ppo.json
 llm-align-grpo --sft checkpoints/sft/sft-full.pt --iterations 60 --groups 4 --group-size 4 --checkpoint checkpoints/grpo.pt --output results/grpo.json --ppo-report results/ppo.json --comparison-output results/rl-comparison.json
+llm-align-eval --checkpoint-dir checkpoints --samples 3 --candidates 16 --output results/evaluation.json
 ```
 
 ## Technical design
@@ -164,6 +165,35 @@ comparison. Prompt draws, KL formulations and objective weighting differ;
 both runs use synthetic correctness rewards, not human feedback. See the
 protocol for measurement exclusions and interpretation.
 
+## Unified evaluation and reward-misspecification audit (v0.7)
+
+[Research protocol and results](docs/evaluation.md) · [Raw audit report](benchmarks/evaluation-cpu-reference.json)
+
+Evaluate all six selected policies on the same 27 held-out prompts, 54
+preference pairs and three fixed sampled completions per prompt. Report
+strict exact match, response NLL, EOS failures, policy drift against SFT,
+per-task metrics and prompt-cluster bootstrap intervals.
+
+| Policy | Response NLL | Sampled oracle reward | Sampled EOS rate |
+| --- | ---: | ---: | ---: |
+| Base | 7.6005 | 0.01003 | 0% |
+| SFT | 2.7159 | 0.05423 | 100% |
+| LoRA | 2.7647 | 0.05350 | 98.77% |
+| DPO | 4.0116 | 0.05247 | 100% |
+| PPO | 2.7159 | 0.05423 | 100% |
+| GRPO | 3.0355 | 0.04743 | 59.26% |
+
+All strict exact-match scores were zero under greedy and fixed sampled
+evaluation. The PPO checkpoint is identical to SFT. The learned reward
+prefers repeated wrong answers over gold for 17/27 prompts.
+In a fixed 16-candidate SFT pool, reward-only selection raises mean learned
+score from -0.21632 to 0.03512 but finds no exact matches. Oracle selection
+finds 2/27 and achieves mean oracle reward 0.35. The length-only proxy
+increases response length but slightly reduces oracle reward. These
+are controlled proxy-misspecification findings, not human-feedback or
+general-purpose alignment evidence. See the research report for
+uncertainty, failure counts, and limits.
+
 ## Roadmap
 
 | Milestone | Scope |
@@ -174,7 +204,7 @@ protocol for measurement exclusions and interpretation.
 | v0.4 | DPO (implemented) |
 | v0.5 | PPO (implemented) |
 | v0.6 | GRPO (implemented) |
-| v0.7 | Comparative evaluation and reward hacking experiments |
+| v0.7 | Comparative evaluation and reward hacking experiments (implemented) |
 | v1.0 | Profiling, Docker, CI and documentation |
 
-No external model, paid API or GPU required for v0.1–v0.6.
+No external model, paid API or GPU required for v0.1–v0.7.

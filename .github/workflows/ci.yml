@@ -61,3 +61,10 @@ jobs:
           path: |
             results/grpo.json
             results/rl-comparison.json
+      - name: Unified evaluation and reward robustness smoke
+        run: llm-align-eval --checkpoint-dir results --samples 1 --candidates 2 --bootstrap 20 --output results/evaluation.json
+      - name: Upload evaluation report
+        uses: actions/upload-artifact@v4
+        with:
+          name: evaluation-${{ matrix.python-version }}
+          path: results/evaluation.json
