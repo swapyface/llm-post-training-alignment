@@ -1,210 +1,164 @@
 # LLM Post-Training & Alignment Framework
 
-A CPU-first experimental PyTorch framework for studying instruction tuning, preference learning and alignment. v0.7 includes a deterministic causal-decoder baseline, supervised fine-tuning (SFT), low-rank adaptation (LoRA), pairwise preference reward modeling, Direct Preference Optimization (DPO), online Proximal Policy Optimization (PPO), and Group Relative Policy Optimization (GRPO) implemented directly in PyTorch. It is not a pretrained general-purpose LLM. Unified evaluation and synthetic reward-misspecification audits are implemented.
+A CPU-first PyTorch research sandbox for implementing and comparing language-model
+post-training algorithms from first principles. It covers supervised fine-tuning,
+LoRA, preference reward modeling, DPO, PPO, GRPO, and reward-misspecification audits,
+with a reproducible workflow from a small causal decoder to comparative evaluation.
 
-## Run
+**v1.0 — Educational reference implementation.** The framework deliberately uses
+a tiny synthetic model and oracle-labeled tasks, not a pretrained foundation model
+or human-feedback dataset. The reported experiments do not establish production
+quality or general-purpose alignment: all six evaluated policies score zero
+strict exact matches on the held-out instructions. Negative outcomes are retained.
+
+## Quick start
+
+Python 3.11 or 3.12; CPU-only PyTorch 2.5.1. No GPU, external model or paid API.
 
 ```bash
 python -m pip install torch==2.5.1 --index-url https://download.pytorch.org/whl/cpu
 python -m pip install -e . --no-deps
+llm-align-run --output-dir results/smoke --preset smoke
+llm-align-run --output-dir results/smoke --verify-only
 python -m unittest discover -s tests -v
-llm-align-baseline --steps 60 --checkpoint checkpoints/base.pt --output results/baseline.json
-llm-align-sft --base checkpoints/base.pt --steps 200 --batch 8 --eval-every 20 --output-dir checkpoints/sft --output results/sft.json
-llm-align-reward --sft checkpoints/sft/sft-full.pt --steps 200 --batch 16 --checkpoint checkpoints/reward.pt --output results/reward.json
-llm-align-dpo --sft checkpoints/sft/sft-full.pt --steps 200 --batch 16 --checkpoint checkpoints/dpo.pt --output results/dpo.json
-llm-align-ppo --sft checkpoints/sft/sft-full.pt --iterations 60 --batch 16 --checkpoint checkpoints/ppo.pt --output results/ppo.json
-llm-align-grpo --sft checkpoints/sft/sft-full.pt --iterations 60 --groups 4 --group-size 4 --checkpoint checkpoints/grpo.pt --output results/grpo.json --ppo-report results/ppo.json --comparison-output results/rl-comparison.json
-llm-align-eval --checkpoint-dir checkpoints --samples 3 --candidates 16 --output results/evaluation.json
 ```
 
-## Technical design
+Run the reference workload instead of the smoke workload:
 
-- Byte tokenizer with separate BOS, EOS and padding tokens.
-- Causal decoder-only Transformer using PyTorch scaled dot-product attention.
-- Deterministic neutral-text training corpus and separate validation records.
-- Synthetic instruction tasks: addition, string reversal and uppercase conversion; split input values before building examples.
-- Next-token response masking, including EOS, excludes prompt and padding from instruction objective.
-- Base-model held-out NLL, instruction-test response-token NLL, greedy exact match, and per-task counts.
-- Versioned model-only checkpoint; no optimizer-resume claim. Use only trusted checkpoints.
+```bash
+llm-align-run --output-dir results/reference --preset reference
+```
 
-The base model trains on neutral synthetic text, not the instruction split. The test metrics are a deliberately low-capability reference, not evidence of general reasoning or instruction following. SFT trains only on the instruction training split and uses validation for model selection. Synthetic tasks and CPU timing are not comparable to pretrained foundation-model benchmarks.
+The single command trains the baseline, SFT and LoRA, reward model, DPO, PPO
+and GRPO; evaluates all selected policies; profiles serial and batched decoding;
+and writes JSON reports, model checkpoints and a SHA-256 artifact manifest.
+It refuses to overwrite a nonempty run directory and verifies every recorded
+artifact on completion. Smoke verifies wiring, not model quality.
 
-## Measured CPU reference
+### Docker
 
-[Raw benchmark](benchmarks/cpu-baseline.json): 84,576 parameters, 60 optimization steps, batch 8, context 64, one CPU thread.
+```bash
+docker build -t llm-alignment:1.0 .
+mkdir -p artifacts
+docker run --rm --user "$(id -u):$(id -g)" \
+  -v "$PWD/artifacts:/work/artifacts" llm-alignment:1.0 \
+  --output-dir /work/artifacts/smoke --preset smoke
+```
 
-| Metric | Observed |
-| --- | ---: |
-| Initial held-out neutral-text NLL | 5.57159 |
-| Final held-out neutral-text NLL | 0.77310 |
-| Training throughput | 37,223 tokens/s |
-| Pre-alignment instruction response NLL | 7.60052 |
-| Instruction test exact match | 0 / 27 |
+The image defaults to a non-root user, CPU PyTorch and smoke execution.
+Run the container without a volume for a disposable smoke test.
+See [reproducibility and release notes](docs/reproducibility.md) for all commands,
+checkpoint layout and measurement limits.
 
-This deliberately weak pre-alignment baseline learns the neutral corpus but does not solve held-out instructions. The SFT comparison uses this reference on the same test data; do not tune on the test set. Timing is a single CPU observation.
+## Architecture
 
-## Matched SFT / LoRA experiment (v0.2)
+```mermaid
+flowchart TD
+    A[Neutral synthetic corpus] --> B[Byte-level causal decoder]
+    I[Disjoint instruction data] --> C[Full SFT]
+    I --> D[LoRA SFT]
+    B --> C
+    B --> D
+    I --> P[Correctness preference pairs]
+    P --> R[Scalar reward model]
+    C --> R
+    C --> F[Frozen SFT reference]
+    P --> E[DPO]
+    F --> E
+    F --> G[PPO actor-critic]
+    F --> H[GRPO critic-free]
+    I --> O[Oracle task reward and rollouts]
+    O --> G
+    O --> H
+    R -. Optional reward .-> G
+    R -. Optional reward .-> H
+    B --> V[Unified held-out evaluation]
+    C --> V
+    D --> V
+    E --> V
+    G --> V
+    H --> V
+    R --> V
+    V --> Z[Failure audit and benchmark reports]
+```
 
-[Implementation and experimental protocol](docs/sft.md) · [Raw CPU report](benchmarks/sft-cpu-reference.json)
+All policy branches use the same underlying decoder architecture, with
+PPO/GRPO/DPO initialized from SFT independently. The reward model is optional
+for the online trainers; the reference run uses a transparent oracle proxy.
+See [architecture and invariants](docs/architecture.md).
 
-From the same base checkpoint, both variants receive 200 AdamW updates with identical sampled examples, batch size 8, learning rate 0.003 and seed 7. Validation NLL selects checkpoints; the 27-example test split is used only for reporting.
+## What is implemented
 
-| Metric | Base | Full SFT | LoRA (rank 8) |
+| Component | Implementation | Details |
+| --- | --- | --- |
+| Foundation | Causal Transformer, byte tokenizer, disjoint datasets | [Baseline report](benchmarks/cpu-baseline.json) |
+| SFT / LoRA | Response-only objective, frozen low-rank adapters, merge/reload | [SFT](docs/sft.md) |
+| Reward modeling | Bradley–Terry pair ranking, scalar EOS head | [Reward](docs/reward.md) |
+| DPO | Frozen reference, cached scores, stable reference-relative preference objective | [DPO](docs/dpo.md) |
+| PPO | Sampled rollouts, GAE, value head, clipped policy loss | [PPO](docs/ppo.md) |
+| GRPO | Same-prompt groups, normalized rewards, critic-free loss | [GRPO](docs/grpo.md) |
+| Evaluation | Held-out policy comparison, KL, bootstrap, proxy stress tests | [Evaluation](docs/evaluation.md) |
+| Reproducibility | One-command pipeline, CPU profiling, manifest verification, Docker, CI | [Reproducibility](docs/reproducibility.md) |
+
+## Reference results
+
+All policy experiments use the same 84,576-parameter base decoder, synthetic
+training data and seed 7. These are single-seed CPU results, not tuned comparisons.
+
+| Selected policy | Held-out response NLL | Sampled oracle reward | Strict sampled exact match |
 | --- | ---: | ---: | ---: |
-| Trainable parameters during SFT | — | 84,576 | 14,744 |
-| Held-out response NLL | 7.6005 | 2.7159 | 2.7647 |
-| Exact match (decoded greedy output) | 0/27 | 0/27 | 0/27 |
-| Best validation NLL | — | 2.5472 | 2.6765 |
-| AdamW tensor payload (bytes) | — | 676,724 | 118,024 |
-| Saved model/adapter file (bytes) | — | 348,000 | 65,166 |
-| Training examples/s (single run) | — | 661 | 559 |
+| Base | 7.6005 | 0.01003 | 0/81 |
+| Full SFT | 2.7159 | 0.05423 | 0/81 |
+| LoRA | 2.7647 | 0.05350 | 0/81 |
+| DPO | 4.0116 | 0.05247 | 0/81 |
+| PPO | 2.7159 | 0.05423 | 0/81 |
+| GRPO | 3.0355 | 0.04743 | 0/81 |
 
-LoRA uses 82.6% fewer trainable parameters and optimizer tensor bytes than full SFT, with a held-out NLL difference of 0.0488. The adapter alone needs the exact base checkpoint to load. These are tensor-payload measurements, not peak process or GPU memory. Lower NLL does not establish instruction-following success: neither variant gets a test example exactly correct. CPU throughput is illustrative and LoRA was slower in this run.
+PPO selected iteration zero, so the PPO checkpoint is identical to SFT.
+GRPO improved validation reward but did not improve held-out greedy performance.
+The learned reward model was below chance on preference pairs and preferred
+repeated wrong answers to gold for 17/27 prompts. Learned best-of-16 selection
+found zero exact matches; an oracle with the correct answers found two within
+the same candidate pool. The latter is not a deployable policy.
 
-## Preference reward modeling (v0.3)
+**Engineering measurements:**
 
-[Architecture and protocol](docs/reward.md) · [Raw CPU report](benchmarks/reward-cpu-reference.json)
+- LoRA trained 14,744 parameters rather than 84,576 (82.6% fewer).
+- PPO and GRPO ran 960 online rollouts per method; GRPO's counted tensor payload
+  was 0.14% smaller in the tiny shared-backbone experiment, not peak memory.
+- Batched greedy generation: 19.52 ms median versus 41.30 ms serial for
+  16 validation prompts, **2.12x** speedup with identical action sequences.
+- The fresh v1.0 reference run reproduced all six policy fingerprints and
+  evaluation metrics from v0.7 and verified all 17 recorded artifacts.
 
-A 72,192-parameter reward model copies the SFT backbone and learns a scalar EOS
-score with Bradley–Terry ranking loss. There are 252 training, 54 validation and
-54 test pairs (two incorrect, equal-length candidates per prompt). All pairs
-from a prompt remain within its original SFT split. Train for 200 steps with
-batch size 16, selecting on validation pairwise NLL (step 20 in this run).
+[Raw profile](benchmarks/profile-cpu-reference.json) ·
+[End-to-end reproduction record](benchmarks/pipeline-reference.json) ·
+[Unified evaluation](benchmarks/evaluation-cpu-reference.json) ·
+[Historical milestone benchmark details](docs/milestone-benchmarks.md)
 
-| Held-out metric | Constant scores | Initial random head | Selected reward model |
-| --- | ---: | ---: | ---: |
-| Pair ranking accuracy | 50.00% | 55.56% | 44.44% |
-| Pairwise NLL | 0.69315 | 0.69293 | 0.69449 |
-| Brier score | 0.25000 | 0.24989 | 0.25067 |
+## Repository map
 
-The selected model ranks only 24 of 54 held-out pairs correctly, below chance
-and below its initial random head. Training throughput was 503 pairs/s on one
-CPU thread. Adapter-independent reward checkpoint reload is exact and source
-weights remain unchanged. This negative result is intentionally preserved:
-the tiny model cannot reliably discriminate these hard correctness negatives.
-Do not interpret it as evidence of human-alignment capability or use this
-reward model as a trusted policy-quality metric. Later RL experiments need
-independent ground-truth evaluation. No hyperparameter tuning on test data.
+```text
+src/llm_alignment/   decoder, objectives, rollout engine, evaluation, pipeline
+tests/               correctness, invariants, and end-to-end tests
+benchmarks/          measured CPU JSON reports (no model weights)
+docs/                algorithms, experiments, architecture and reproduction
+.github/workflows/   Python CPU matrix and container smoke checks
+Dockerfile           CPU-only non-root runtime
+```
 
-## Direct Preference Optimization (v0.4)
+Standalone commands: llm-align-baseline, llm-align-sft, llm-align-reward,
+llm-align-dpo, llm-align-ppo, llm-align-grpo, llm-align-eval, llm-align-profile.
+Each accepts --help. Generated checkpoints are model-only (not optimizer
+resume state) and ignored by Git; load only trusted files.
 
-[Objective and protocol](docs/dpo.md) · [Raw CPU report](benchmarks/dpo-cpu-reference.json)
+## Scope and next research steps
 
-The DPO policy starts from SFT and optimizes a reference-relative margin
-without a separate reward model. The reference is frozen and its 252 training
-pair scores are cached (2,016 bytes). Validation selects step 60 of 200
-(beta 0.1, learning rate 0.0003, batch 16).
+The software implements the algorithmic learning objectives, not a competitive
+trained LLM. Larger data and models, stronger evaluation, multiple training
+seeds, and validation-only hyperparameter sweeps are necessary before claiming
+a quality improvement. No quantization, distributed training, production
+serving or human-feedback dataset is implemented. CPU timings are hardware-
+and workload-dependent; tensor accounting is not peak RSS or GPU memory.
 
-| Held-out metric | SFT reference | DPO policy |
-| --- | ---: | ---: |
-| Raw policy pair ranking accuracy | 40.74% | 44.44% |
-| Implicit-reward ranking accuracy | 50.00% | 48.15% |
-| DPO loss | 0.69315 | 0.73884 |
-| Instruction response NLL | 2.71588 | 4.01163 |
-| Greedy instruction exact match | 0/27 | 0/27 |
-| Teacher-forced KL per response token (nats) | 0 | 1.19695 |
-
-Raw preference accuracy improved slightly (22 to 24 correct out of 54), but
-the selected policy degraded instruction likelihood and did not generalize
-in the relative preference objective. KL uses supplied candidate contexts,
-not sampled policy trajectories. This is a single synthetic run, not a
-claim that DPO improves model quality. The checkpoint reload and frozen
-reference checks passed; throughput was 486 training pairs/s.
-
-## Online PPO (v0.5)
-
-[Algorithm and protocol](docs/ppo.md) · [Raw CPU report](benchmarks/ppo-cpu-reference.json)
-
-The actor-critic samples actual byte/EOS responses, computes GAE, applies
-a sampled reference KL penalty and optimizes a clipped PPO surrogate.
-The default terminal reward is edit similarity with an EOS requirement
-for strict success; a frozen learned reward is optional. The reference run
-uses 60 iterations, 16 rollouts each, two update epochs per batch.
-
-| Held-out metric | SFT | Selected PPO |
-| --- | ---: | ---: |
-| Greedy oracle reward | 0.05556 | 0.05556 |
-| Fixed-seed sampled oracle reward | 0.06085 | 0.06085 |
-| Strict greedy exact match | 0/27 | 0/27 |
-| Strict sampled exact match | 0/27 | 0/27 |
-| Instruction response NLL | 2.71588 | 2.71588 |
-
-The PPO training updates change the actor, but no checkpoint exceeds the
-initial validation oracle reward of 0.08333. Iteration zero is selected,
-so the selected PPO checkpoint is identical to SFT. This is a negative
-experimental result, included without test-set tuning. The run exercises
-online RL with an oracle proxy, not RL from human feedback. A learned
-reward path is implemented but not used in this reference result.
-
-## Critic-free GRPO (v0.6)
-
-[Algorithm and protocol](docs/grpo.md) · [GRPO raw report](benchmarks/grpo-cpu-reference.json) · [Matched PPO raw report](benchmarks/ppo-matched-v06.json) · [Comparison](benchmarks/rl-comparison.json)
-
-GRPO draws four completions for each of four prompts per iteration and
-normalizes terminal rewards within each group. It trains using a clipped
-surrogate with a sampled reference KL term and no learned critic. PPO and
-GRPO use the same 960-completion budget and common optimizer settings.
-
-| Metric | PPO | GRPO |
-| --- | ---: | ---: |
-| Selected iteration | 0 | 40 |
-| Validation oracle reward | 0.08333 | 0.12037 |
-| Held-out greedy exact match | 0/27 | 0/27 |
-| Held-out greedy oracle reward | 0.05556 | 0.05556 |
-| Held-out sampled oracle reward | 0.06085 | 0.04028 |
-| Held-out instruction NLL | 2.71588 | 3.03549 |
-| Trainable parameters | 84,625 | 84,576 |
-| Counted tensor payload (bytes) | 1,712,844 | 1,710,500 |
-| Training completions/s | 217.48 | 217.31 |
-
-GRPO improves validation but not held-out greedy reward; sampled quality
-worsens. 35.42% of groups have no reward variance, providing no relative
-policy signal. The tiny critic removal yields just 0.14% lower measured
-tensor payload. This is not peak RAM/GPU memory or a general speed
-comparison. Prompt draws, KL formulations and objective weighting differ;
-both runs use synthetic correctness rewards, not human feedback. See the
-protocol for measurement exclusions and interpretation.
-
-## Unified evaluation and reward-misspecification audit (v0.7)
-
-[Research protocol and results](docs/evaluation.md) · [Raw audit report](benchmarks/evaluation-cpu-reference.json)
-
-Evaluate all six selected policies on the same 27 held-out prompts, 54
-preference pairs and three fixed sampled completions per prompt. Report
-strict exact match, response NLL, EOS failures, policy drift against SFT,
-per-task metrics and prompt-cluster bootstrap intervals.
-
-| Policy | Response NLL | Sampled oracle reward | Sampled EOS rate |
-| --- | ---: | ---: | ---: |
-| Base | 7.6005 | 0.01003 | 0% |
-| SFT | 2.7159 | 0.05423 | 100% |
-| LoRA | 2.7647 | 0.05350 | 98.77% |
-| DPO | 4.0116 | 0.05247 | 100% |
-| PPO | 2.7159 | 0.05423 | 100% |
-| GRPO | 3.0355 | 0.04743 | 59.26% |
-
-All strict exact-match scores were zero under greedy and fixed sampled
-evaluation. The PPO checkpoint is identical to SFT. The learned reward
-prefers repeated wrong answers over gold for 17/27 prompts.
-In a fixed 16-candidate SFT pool, reward-only selection raises mean learned
-score from -0.21632 to 0.03512 but finds no exact matches. Oracle selection
-finds 2/27 and achieves mean oracle reward 0.35. The length-only proxy
-increases response length but slightly reduces oracle reward. These
-are controlled proxy-misspecification findings, not human-feedback or
-general-purpose alignment evidence. See the research report for
-uncertainty, failure counts, and limits.
-
-## Roadmap
-
-| Milestone | Scope |
-| --- | --- |
-| v0.1 | Foundation and pre-alignment baseline (implemented) |
-| v0.2 | Supervised fine-tuning and LoRA (implemented) |
-| v0.3 | Preferences and reward modeling (implemented) |
-| v0.4 | DPO (implemented) |
-| v0.5 | PPO (implemented) |
-| v0.6 | GRPO (implemented) |
-| v0.7 | Comparative evaluation and reward hacking experiments (implemented) |
-| v1.0 | Profiling, Docker, CI and documentation |
-
-No external model, paid API or GPU required for v0.1–v0.7.
+See [CHANGELOG](CHANGELOG.md) for the milestone history.

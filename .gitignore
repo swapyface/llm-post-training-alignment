@@ -10,3 +10,5 @@ results/
 checkpoints/
 *.pt
 *.safetensors
+
+artifacts/

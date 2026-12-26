@@ -1,0 +1,93 @@
+{
+  "schema_version": 1,
+  "environment": {
+    "python": "3.12.16",
+    "torch": "2.5.1+cpu"
+  },
+  "preset": "reference",
+  "seed": 7,
+  "threads": 1,
+  "settings": {
+    "base_steps": 60,
+    "sft_steps": 200,
+    "preference_steps": 200,
+    "rl_iterations": 60,
+    "base_batch": 8,
+    "sft_batch": 8,
+    "preference_batch": 16,
+    "rl_batch": 16,
+    "group_size": 4,
+    "sft_eval": 20,
+    "preference_eval": 20,
+    "rl_eval": 10,
+    "samples": 3,
+    "candidates": 16,
+    "bootstrap": 1000,
+    "profile_repeats": 20,
+    "profile_warmup": 3,
+    "profile_batch": 16
+  },
+  "stages": [
+    {
+      "name": "baseline",
+      "wall_seconds": 2.082169027999953
+    },
+    {
+      "name": "sft",
+      "wall_seconds": 5.971688362999885
+    },
+    {
+      "name": "reward",
+      "wall_seconds": 7.829906911999842
+    },
+    {
+      "name": "dpo",
+      "wall_seconds": 9.603554770999835
+    },
+    {
+      "name": "ppo",
+      "wall_seconds": 5.5631078960000195
+    },
+    {
+      "name": "grpo",
+      "wall_seconds": 5.339401379000037
+    },
+    {
+      "name": "evaluation",
+      "wall_seconds": 3.138921327000162
+    },
+    {
+      "name": "profile",
+      "wall_seconds": 1.5535060559998328
+    }
+  ],
+  "sum_stage_wall_seconds": 41.08225573199957,
+  "verified_artifact_count": 17,
+  "policy_fingerprints": {
+    "base": "899d01900480066b73eae4f845ffe51e0a60b4411b07f83ffca201b0af82c392",
+    "sft": "136031c37f78bfd6eb7547ccd6572b761d5d7cba0ba3db3966a1e2bcce259be3",
+    "lora": "eed36422bb0db61241896c516d0bca5c9a9773440af7485f320b599748477549",
+    "dpo": "3b0d874140fa4be2f1a70dcd8e4ad03c347bfb81f2d5ca80e21826ec227f8362",
+    "ppo": "136031c37f78bfd6eb7547ccd6572b761d5d7cba0ba3db3966a1e2bcce259be3",
+    "grpo": "7b8d74fdf7b6e82dbb3618d634e10dde25c348f9d2b5bcaa855d6e862ab65aec"
+  },
+  "matches_v07_policy_fingerprints": {
+    "base": true,
+    "sft": true,
+    "lora": true,
+    "dpo": true,
+    "ppo": true,
+    "grpo": true
+  },
+  "matches_v07_evaluation_excluding_environment": {
+    "schema_version": true,
+    "workload": true,
+    "policies": true,
+    "reward_sha256": true,
+    "reward_in_distribution": true,
+    "reward_perturbations": true,
+    "best_of_n": true,
+    "checks": true
+  },
+  "note": "Reference run regenerated artifacts locally and verified the manifest. Checkpoints and generated run files are not committed; wall time and serialized file hashes may differ across runs."
+}

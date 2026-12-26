@@ -1,0 +1,17 @@
+.git
+.github
+.venv
+**/__pycache__
+**/*.pyc
+**/*.egg-info
+.env
+checkpoints
+results
+artifacts
+benchmarks
+tests
+docs
+build
+dist
+*.pt
+*.safetensors
