@@ -1,0 +1,131 @@
+{
+  "schema_version": 1,
+  "environment": {
+    "python": "3.12.16",
+    "torch": "2.5.1+cpu",
+    "platform": "Linux",
+    "machine": "x86_64"
+  },
+  "source_sha256": "136031c37f78bfd6eb7547ccd6572b761d5d7cba0ba3db3966a1e2bcce259be3",
+  "parameters": 84576,
+  "workload": {
+    "batch": 16,
+    "max_new": 8,
+    "repeats": 20,
+    "warmup": 3,
+    "threads": 1,
+    "seed": 7
+  },
+  "serial": {
+    "median_ms": 41.29566999995404,
+    "p95_ms": 49.80612700001075,
+    "samples_ms": [
+      38.84445699986827,
+      38.86322499988637,
+      35.933378999970955,
+      39.300432999880286,
+      36.63005599992175,
+      42.83086500004174,
+      41.95709999999053,
+      45.69883099998151,
+      38.23499800000718,
+      39.986563999946156,
+      39.27955200015276,
+      44.73003700013578,
+      42.339377999951466,
+      39.175731000113956,
+      43.02033199996913,
+      40.634239999917554,
+      45.10793899999044,
+      53.207291000035184,
+      49.80612700001075,
+      42.5564970000778
+    ],
+    "completions_per_second_at_median": 387.4498222215018
+  },
+  "batched": {
+    "median_ms": 19.51567100002194,
+    "p95_ms": 24.040874999855077,
+    "samples_ms": [
+      18.746338000028118,
+      14.943557999913537,
+      14.721645999998145,
+      24.040874999855077,
+      19.346955000173693,
+      21.87298099988766,
+      12.882821000175682,
+      20.305053000129192,
+      22.681941999962874,
+      26.725328000111404,
+      16.862860000173896,
+      15.830943000082698,
+      20.208802000070136,
+      20.185619000130828,
+      18.177778999870498,
+      18.13703900006658,
+      15.34478400003536,
+      20.109828000158814,
+      19.684386999870185,
+      20.63578599995708
+    ],
+    "completions_per_second_at_median": 819.8539522408435
+  },
+  "median_speedup": 2.116026141243497,
+  "generated_actions": 66,
+  "training_profile_top_self_cpu": [
+    {
+      "operator": "aten::mm",
+      "self_cpu_us": 5207.675000000005,
+      "calls": 19
+    },
+    {
+      "operator": "aten::_scaled_dot_product_flash_attention_for_cpu_backward",
+      "self_cpu_us": 3837.4879999999976,
+      "calls": 2
+    },
+    {
+      "operator": "aten::addmm",
+      "self_cpu_us": 2179.8190000000013,
+      "calls": 8
+    },
+    {
+      "operator": "aten::_scaled_dot_product_flash_attention_for_cpu",
+      "self_cpu_us": 2090.8529999999987,
+      "calls": 2
+    },
+    {
+      "operator": "aten::gelu",
+      "self_cpu_us": 1211.9080000000004,
+      "calls": 2
+    },
+    {
+      "operator": "aten::_log_softmax_backward_data",
+      "self_cpu_us": 924.0590000000011,
+      "calls": 1
+    },
+    {
+      "operator": "aten::copy_",
+      "self_cpu_us": 913.7050000000004,
+      "calls": 10
+    },
+    {
+      "operator": "aten::fill_",
+      "self_cpu_us": 767.2710000000006,
+      "calls": 17
+    },
+    {
+      "operator": "aten::_log_softmax",
+      "self_cpu_us": 723.366,
+      "calls": 1
+    },
+    {
+      "operator": "aten::gelu_backward",
+      "self_cpu_us": 697.2379999999994,
+      "calls": 2
+    }
+  ],
+  "checks": {
+    "identical_actions": true,
+    "source_unchanged": true
+  }
+}
