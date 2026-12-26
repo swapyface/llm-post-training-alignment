@@ -25,9 +25,16 @@ jobs:
           name: baseline-${{ matrix.python-version }}
           path: results/baseline.json
       - name: Matched SFT and LoRA smoke
-        run: llm-align-sft --base results/base.pt --steps 20 --batch 4 --eval-every 10 --output results/sft.json
+        run: llm-align-sft --base results/base.pt --steps 20 --batch 4 --eval-every 10 --output-dir results/sft --output results/sft.json
       - name: Upload SFT report
         uses: actions/upload-artifact@v4
         with:
           name: sft-${{ matrix.python-version }}
           path: results/sft.json
+      - name: Reward modeling smoke
+        run: llm-align-reward --sft results/sft/sft-full.pt --steps 20 --batch 4 --eval-every 10 --checkpoint results/reward.pt --output results/reward.json
+      - name: Upload reward report
+        uses: actions/upload-artifact@v4
+        with:
+          name: reward-${{ matrix.python-version }}
+          path: results/reward.json
