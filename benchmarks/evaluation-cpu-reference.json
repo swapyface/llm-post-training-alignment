@@ -1,0 +1,3077 @@
+{
+  "schema_version": 1,
+  "environment": {
+    "python": "3.12.16",
+    "torch": "2.5.1+cpu"
+  },
+  "workload": {
+    "seed": 7,
+    "samples_per_prompt": 3,
+    "max_new": 8,
+    "candidates": 16,
+    "threads": 1,
+    "bootstrap_resamples": 1000,
+    "test_prompts": 27,
+    "test_preference_pairs": 54,
+    "test_preference_sha256": "91972a7ecf317a31cf082270424c497bb2f95915d96962dcdc6c550bcd6cfd1c",
+    "test_prompt_sha256": "f8916f0d8d07e725bbc369ad3770e05637075ac9e93cfd749991f6f1e4960340"
+  },
+  "policies": {
+    "base": {
+      "model_sha256": "899d01900480066b73eae4f845ffe51e0a60b4411b07f83ffca201b0af82c392",
+      "greedy": {
+        "examples": 27,
+        "mean_oracle_reward": 0.006944444444444444,
+        "strict_exact_match": 0.0,
+        "eos_rate": 0.0,
+        "mean_actions": 8.0,
+        "failure_counts": {
+          "correct": 0,
+          "missing_eos": 27,
+          "empty_response": 0,
+          "incorrect_response": 0
+        },
+        "by_task": {
+          "reverse": {
+            "examples": 9,
+            "strict_exact_match": 0.0,
+            "mean_oracle_reward": 0.020833333333333332
+          },
+          "uppercase": {
+            "examples": 9,
+            "strict_exact_match": 0.0,
+            "mean_oracle_reward": 0.0
+          },
+          "addition": {
+            "examples": 9,
+            "strict_exact_match": 0.0,
+            "mean_oracle_reward": 0.0
+          }
+        }
+      },
+      "sampled": {
+        "examples": 81,
+        "mean_oracle_reward": 0.010030864197530864,
+        "strict_exact_match": 0.0,
+        "eos_rate": 0.0,
+        "mean_actions": 8.0,
+        "failure_counts": {
+          "correct": 0,
+          "missing_eos": 81,
+          "empty_response": 0,
+          "incorrect_response": 0
+        },
+        "by_task": {
+          "reverse": {
+            "examples": 27,
+            "strict_exact_match": 0.0,
+            "mean_oracle_reward": 0.016203703703703703
+          },
+          "uppercase": {
+            "examples": 27,
+            "strict_exact_match": 0.0,
+            "mean_oracle_reward": 0.0
+          },
+          "addition": {
+            "examples": 27,
+            "strict_exact_match": 0.0,
+            "mean_oracle_reward": 0.013888888888888888
+          }
+        }
+      },
+      "sampled_prompt_rewards": [
+        0.0625,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.041666666666666664,
+        0.020833333333333332,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.041666666666666664,
+        0.020833333333333332,
+        0.020833333333333332,
+        0.020833333333333332,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.020833333333333332,
+        0.0,
+        0.0,
+        0.020833333333333332
+      ],
+      "instruction": {
+        "response_token_nll": 7.600518703460693,
+        "exact_match": 0.0,
+        "examples": 27,
+        "by_task": {
+          "reverse": {
+            "correct": 0,
+            "total": 9
+          },
+          "uppercase": {
+            "correct": 0,
+            "total": 9
+          },
+          "addition": {
+            "correct": 0,
+            "total": 9
+          }
+        }
+      },
+      "preferences": {
+        "pairs": 54,
+        "policy_accuracy": 0.35185185074806213,
+        "implicit_reward_accuracy": 0.48148149251937866,
+        "teacher_forced_kl_per_token": 6.196807072080415,
+        "by_task": {
+          "addition": {
+            "pairs": 18,
+            "policy_accuracy": 0.5,
+            "implicit_reward_accuracy": 0.6111111044883728
+          },
+          "reverse": {
+            "pairs": 18,
+            "policy_accuracy": 0.2777777910232544,
+            "implicit_reward_accuracy": 0.3888888955116272
+          },
+          "uppercase": {
+            "pairs": 18,
+            "policy_accuracy": 0.2777777910232544,
+            "implicit_reward_accuracy": 0.4444444477558136
+          }
+        }
+      },
+      "greedy_failures": [
+        {
+          "instruction": "Reverse myeo.",
+          "target": "oeym",
+          "action_ids": [
+            118,
+            97,
+            108,
+            117,
+            101,
+            32,
+            49,
+            58
+          ]
+        },
+        {
+          "instruction": "Uppercase szrj.",
+          "target": "SZRJ",
+          "action_ids": [
+            49,
+            58,
+            32,
+            118,
+            97,
+            108,
+            117,
+            101
+          ]
+        },
+        {
+          "instruction": "Reverse fhtk.",
+          "target": "kthf",
+          "action_ids": [
+            118,
+            97,
+            108,
+            117,
+            101,
+            32,
+            49,
+            58
+          ]
+        },
+        {
+          "instruction": "Add 1 to 13.",
+          "target": "14",
+          "action_ids": [
+            99,
+            111,
+            108,
+            111,
+            108,
+            111,
+            114,
+            32
+          ]
+        },
+        {
+          "instruction": "Uppercase mzmi.",
+          "target": "MZMI",
+          "action_ids": [
+            49,
+            58,
+            32,
+            118,
+            97,
+            108,
+            117,
+            101
+          ]
+        },
+        {
+          "instruction": "Uppercase myeo.",
+          "target": "MYEO",
+          "action_ids": [
+            118,
+            97,
+            108,
+            117,
+            101,
+            32,
+            49,
+            58
+          ]
+        },
+        {
+          "instruction": "Uppercase mkez.",
+          "target": "MKEZ",
+          "action_ids": [
+            49,
+            58,
+            32,
+            118,
+            97,
+            108,
+            117,
+            101
+          ]
+        },
+        {
+          "instruction": "Add 1 to 34.",
+          "target": "35",
+          "action_ids": [
+            99,
+            111,
+            108,
+            111,
+            108,
+            111,
+            114,
+            32
+          ]
+        },
+        {
+          "instruction": "Add 1 to 60.",
+          "target": "61",
+          "action_ids": [
+            99,
+            111,
+            108,
+            111,
+            108,
+            111,
+            114,
+            32
+          ]
+        },
+        {
+          "instruction": "Add 1 to 3.",
+          "target": "4",
+          "action_ids": [
+            118,
+            97,
+            108,
+            117,
+            101,
+            32,
+            49,
+            58
+          ]
+        },
+        {
+          "instruction": "Reverse mzmi.",
+          "target": "imzm",
+          "action_ids": [
+            118,
+            97,
+            108,
+            117,
+            101,
+            32,
+            49,
+            58
+          ]
+        },
+        {
+          "instruction": "Reverse szrj.",
+          "target": "jrzs",
+          "action_ids": [
+            118,
+            97,
+            108,
+            117,
+            101,
+            32,
+            49,
+            58
+          ]
+        },
+        {
+          "instruction": "Uppercase lsxj.",
+          "target": "LSXJ",
+          "action_ids": [
+            49,
+            58,
+            32,
+            118,
+            97,
+            108,
+            117,
+            101
+          ]
+        },
+        {
+          "instruction": "Add 1 to 87.",
+          "target": "88",
+          "action_ids": [
+            99,
+            111,
+            108,
+            111,
+            108,
+            111,
+            114,
+            32
+          ]
+        },
+        {
+          "instruction": "Add 1 to 20.",
+          "target": "21",
+          "action_ids": [
+            99,
+            111,
+            108,
+            111,
+            108,
+            111,
+            114,
+            32
+          ]
+        },
+        {
+          "instruction": "Reverse xmek.",
+          "target": "kemx",
+          "action_ids": [
+            118,
+            97,
+            108,
+            117,
+            101,
+            32,
+            49,
+            58
+          ]
+        },
+        {
+          "instruction": "Add 1 to 31.",
+          "target": "32",
+          "action_ids": [
+            99,
+            111,
+            108,
+            111,
+            108,
+            111,
+            114,
+            32
+          ]
+        },
+        {
+          "instruction": "Reverse mkez.",
+          "target": "zekm",
+          "action_ids": [
+            118,
+            97,
+            108,
+            117,
+            101,
+            32,
+            49,
+            58
+          ]
+        },
+        {
+          "instruction": "Reverse dttm.",
+          "target": "mttd",
+          "action_ids": [
+            118,
+            97,
+            108,
+            117,
+            101,
+            32,
+            49,
+            58
+          ]
+        },
+        {
+          "instruction": "Uppercase utfg.",
+          "target": "UTFG",
+          "action_ids": [
+            49,
+            58,
+            32,
+            99,
+            111,
+            108,
+            111,
+            108
+          ]
+        },
+        {
+          "instruction": "Uppercase xmek.",
+          "target": "XMEK",
+          "action_ids": [
+            49,
+            58,
+            32,
+            118,
+            97,
+            108,
+            117,
+            101
+          ]
+        },
+        {
+          "instruction": "Add 1 to 56.",
+          "target": "57",
+          "action_ids": [
+            99,
+            111,
+            108,
+            111,
+            108,
+            111,
+            114,
+            32
+          ]
+        },
+        {
+          "instruction": "Uppercase dttm.",
+          "target": "DTTM",
+          "action_ids": [
+            49,
+            58,
+            32,
+            118,
+            97,
+            108,
+            117,
+            101
+          ]
+        },
+        {
+          "instruction": "Reverse utfg.",
+          "target": "gftu",
+          "action_ids": [
+            49,
+            50,
+            58,
+            32,
+            99,
+            111,
+            108,
+            111
+          ]
+        },
+        {
+          "instruction": "Add 1 to 63.",
+          "target": "64",
+          "action_ids": [
+            99,
+            111,
+            108,
+            111,
+            108,
+            111,
+            114,
+            32
+          ]
+        },
+        {
+          "instruction": "Uppercase fhtk.",
+          "target": "FHTK",
+          "action_ids": [
+            49,
+            58,
+            32,
+            118,
+            97,
+            108,
+            117,
+            101
+          ]
+        },
+        {
+          "instruction": "Reverse lsxj.",
+          "target": "jxsl",
+          "action_ids": [
+            118,
+            97,
+            108,
+            117,
+            101,
+            32,
+            49,
+            58
+          ]
+        }
+      ],
+      "paired_sampled_reward_delta_vs_sft": {
+        "mean_delta": -0.04420194003527337,
+        "percentile_95": [
+          -0.08046737213403879,
+          -0.01333774250440917
+        ],
+        "prompt_clusters": 27,
+        "resamples": 1000
+      }
+    },
+    "sft": {
+      "model_sha256": "136031c37f78bfd6eb7547ccd6572b761d5d7cba0ba3db3966a1e2bcce259be3",
+      "greedy": {
+        "examples": 27,
+        "mean_oracle_reward": 0.05555555555555555,
+        "strict_exact_match": 0.0,
+        "eos_rate": 1.0,
+        "mean_actions": 4.296296296296297,
+        "failure_counts": {
+          "correct": 0,
+          "missing_eos": 0,
+          "empty_response": 0,
+          "incorrect_response": 27
+        },
+        "by_task": {
+          "reverse": {
+            "examples": 9,
+            "strict_exact_match": 0.0,
+            "mean_oracle_reward": 0.05555555555555555
+          },
+          "uppercase": {
+            "examples": 9,
+            "strict_exact_match": 0.0,
+            "mean_oracle_reward": 0.0
+          },
+          "addition": {
+            "examples": 9,
+            "strict_exact_match": 0.0,
+            "mean_oracle_reward": 0.1111111111111111
+          }
+        }
+      },
+      "sampled": {
+        "examples": 81,
+        "mean_oracle_reward": 0.05423280423280424,
+        "strict_exact_match": 0.0,
+        "eos_rate": 1.0,
+        "mean_actions": 4.345679012345679,
+        "failure_counts": {
+          "correct": 0,
+          "missing_eos": 0,
+          "empty_response": 0,
+          "incorrect_response": 81
+        },
+        "by_task": {
+          "reverse": {
+            "examples": 27,
+            "strict_exact_match": 0.0,
+            "mean_oracle_reward": 0.027777777777777776
+          },
+          "uppercase": {
+            "examples": 27,
+            "strict_exact_match": 0.0,
+            "mean_oracle_reward": 0.037037037037037035
+          },
+          "addition": {
+            "examples": 27,
+            "strict_exact_match": 0.0,
+            "mean_oracle_reward": 0.09788359788359788
+          }
+        }
+      },
+      "sampled_prompt_rewards": [
+        0.08333333333333333,
+        0.0,
+        0.0,
+        0.0,
+        0.08333333333333333,
+        0.0,
+        0.0,
+        0.3333333333333333,
+        0.0,
+        0.0,
+        0.0,
+        0.08333333333333333,
+        0.08333333333333333,
+        0.3333333333333333,
+        0.16666666666666666,
+        0.0,
+        0.04761904761904764,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.16666666666666666,
+        0.08333333333333333,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "instruction": {
+        "response_token_nll": 2.715879201889038,
+        "exact_match": 0.0,
+        "examples": 27,
+        "by_task": {
+          "reverse": {
+            "correct": 0,
+            "total": 9
+          },
+          "uppercase": {
+            "correct": 0,
+            "total": 9
+          },
+          "addition": {
+            "correct": 0,
+            "total": 9
+          }
+        }
+      },
+      "preferences": {
+        "pairs": 54,
+        "policy_accuracy": 0.40740740299224854,
+        "implicit_reward_accuracy": 0.5,
+        "teacher_forced_kl_per_token": 0.0,
+        "by_task": {
+          "addition": {
+            "pairs": 18,
+            "policy_accuracy": 0.3333333432674408,
+            "implicit_reward_accuracy": 0.5
+          },
+          "reverse": {
+            "pairs": 18,
+            "policy_accuracy": 0.5,
+            "implicit_reward_accuracy": 0.5
+          },
+          "uppercase": {
+            "pairs": 18,
+            "policy_accuracy": 0.3888888955116272,
+            "implicit_reward_accuracy": 0.5
+          }
+        }
+      },
+      "greedy_failures": [
+        {
+          "instruction": "Reverse myeo.",
+          "target": "oeym",
+          "action_ids": [
+            99,
+            110,
+            114,
+            109,
+            258
+          ]
+        },
+        {
+          "instruction": "Uppercase szrj.",
+          "target": "SZRJ",
+          "action_ids": [
+            78,
+            78,
+            80,
+            80,
+            258
+          ]
+        },
+        {
+          "instruction": "Reverse fhtk.",
+          "target": "kthf",
+          "action_ids": [
+            114,
+            109,
+            117,
+            109,
+            258
+          ]
+        },
+        {
+          "instruction": "Add 1 to 13.",
+          "target": "14",
+          "action_ids": [
+            55,
+            49,
+            258
+          ]
+        },
+        {
+          "instruction": "Uppercase mzmi.",
+          "target": "MZMI",
+          "action_ids": [
+            80,
+            82,
+            67,
+            80,
+            258
+          ]
+        },
+        {
+          "instruction": "Uppercase myeo.",
+          "target": "MYEO",
+          "action_ids": [
+            80,
+            122,
+            67,
+            80,
+            258
+          ]
+        },
+        {
+          "instruction": "Uppercase mkez.",
+          "target": "MKEZ",
+          "action_ids": [
+            80,
+            82,
+            67,
+            80,
+            258
+          ]
+        },
+        {
+          "instruction": "Add 1 to 34.",
+          "target": "35",
+          "action_ids": [
+            55,
+            49,
+            258
+          ]
+        },
+        {
+          "instruction": "Add 1 to 60.",
+          "target": "61",
+          "action_ids": [
+            55,
+            49,
+            258
+          ]
+        },
+        {
+          "instruction": "Add 1 to 3.",
+          "target": "4",
+          "action_ids": [
+            55,
+            258
+          ]
+        },
+        {
+          "instruction": "Reverse mzmi.",
+          "target": "imzm",
+          "action_ids": [
+            99,
+            117,
+            109,
+            117,
+            258
+          ]
+        },
+        {
+          "instruction": "Reverse szrj.",
+          "target": "jrzs",
+          "action_ids": [
+            109,
+            117,
+            109,
+            117,
+            258
+          ]
+        },
+        {
+          "instruction": "Uppercase lsxj.",
+          "target": "LSXJ",
+          "action_ids": [
+            78,
+            78,
+            67,
+            80,
+            258
+          ]
+        },
+        {
+          "instruction": "Add 1 to 87.",
+          "target": "88",
+          "action_ids": [
+            55,
+            49,
+            258
+          ]
+        },
+        {
+          "instruction": "Add 1 to 20.",
+          "target": "21",
+          "action_ids": [
+            55,
+            49,
+            258
+          ]
+        },
+        {
+          "instruction": "Reverse xmek.",
+          "target": "kemx",
+          "action_ids": [
+            99,
+            117,
+            109,
+            117,
+            258
+          ]
+        },
+        {
+          "instruction": "Add 1 to 31.",
+          "target": "32",
+          "action_ids": [
+            55,
+            49,
+            258
+          ]
+        },
+        {
+          "instruction": "Reverse mkez.",
+          "target": "zekm",
+          "action_ids": [
+            109,
+            117,
+            109,
+            117,
+            258
+          ]
+        },
+        {
+          "instruction": "Reverse dttm.",
+          "target": "mttd",
+          "action_ids": [
+            99,
+            117,
+            109,
+            117,
+            258
+          ]
+        },
+        {
+          "instruction": "Uppercase utfg.",
+          "target": "UTFG",
+          "action_ids": [
+            78,
+            78,
+            80,
+            80,
+            258
+          ]
+        },
+        {
+          "instruction": "Uppercase xmek.",
+          "target": "XMEK",
+          "action_ids": [
+            78,
+            78,
+            80,
+            80,
+            258
+          ]
+        },
+        {
+          "instruction": "Add 1 to 56.",
+          "target": "57",
+          "action_ids": [
+            55,
+            49,
+            258
+          ]
+        },
+        {
+          "instruction": "Uppercase dttm.",
+          "target": "DTTM",
+          "action_ids": [
+            80,
+            82,
+            67,
+            80,
+            258
+          ]
+        },
+        {
+          "instruction": "Reverse utfg.",
+          "target": "gftu",
+          "action_ids": [
+            99,
+            110,
+            114,
+            109,
+            258
+          ]
+        },
+        {
+          "instruction": "Add 1 to 63.",
+          "target": "64",
+          "action_ids": [
+            55,
+            49,
+            258
+          ]
+        },
+        {
+          "instruction": "Uppercase fhtk.",
+          "target": "FHTK",
+          "action_ids": [
+            78,
+            78,
+            67,
+            80,
+            258
+          ]
+        },
+        {
+          "instruction": "Reverse lsxj.",
+          "target": "jxsl",
+          "action_ids": [
+            109,
+            117,
+            109,
+            117,
+            258
+          ]
+        }
+      ],
+      "paired_sampled_reward_delta_vs_sft": {
+        "mean_delta": 0.0,
+        "percentile_95": [
+          0.0,
+          0.0
+        ],
+        "prompt_clusters": 27,
+        "resamples": 1000
+      }
+    },
+    "lora": {
+      "model_sha256": "eed36422bb0db61241896c516d0bca5c9a9773440af7485f320b599748477549",
+      "greedy": {
+        "examples": 27,
+        "mean_oracle_reward": 0.018518518518518517,
+        "strict_exact_match": 0.0,
+        "eos_rate": 0.9629629629629629,
+        "mean_actions": 4.222222222222222,
+        "failure_counts": {
+          "correct": 0,
+          "missing_eos": 1,
+          "empty_response": 0,
+          "incorrect_response": 26
+        },
+        "by_task": {
+          "reverse": {
+            "examples": 9,
+            "strict_exact_match": 0.0,
+            "mean_oracle_reward": 0.0
+          },
+          "uppercase": {
+            "examples": 9,
+            "strict_exact_match": 0.0,
+            "mean_oracle_reward": 0.0
+          },
+          "addition": {
+            "examples": 9,
+            "strict_exact_match": 0.0,
+            "mean_oracle_reward": 0.05555555555555555
+          }
+        }
+      },
+      "sampled": {
+        "examples": 81,
+        "mean_oracle_reward": 0.053497942386831275,
+        "strict_exact_match": 0.0,
+        "eos_rate": 0.9876543209876543,
+        "mean_actions": 4.37037037037037,
+        "failure_counts": {
+          "correct": 0,
+          "missing_eos": 1,
+          "empty_response": 0,
+          "incorrect_response": 80
+        },
+        "by_task": {
+          "reverse": {
+            "examples": 27,
+            "strict_exact_match": 0.0,
+            "mean_oracle_reward": 0.024691358024691357
+          },
+          "uppercase": {
+            "examples": 27,
+            "strict_exact_match": 0.0,
+            "mean_oracle_reward": 0.06172839506172839
+          },
+          "addition": {
+            "examples": 27,
+            "strict_exact_match": 0.0,
+            "mean_oracle_reward": 0.07407407407407407
+          }
+        }
+      },
+      "sampled_prompt_rewards": [
+        0.0,
+        0.055555555555555546,
+        0.055555555555555546,
+        0.0,
+        0.08333333333333333,
+        0.0,
+        0.08333333333333333,
+        0.3333333333333333,
+        0.0,
+        0.0,
+        0.0,
+        0.08333333333333333,
+        0.16666666666666666,
+        0.0,
+        0.16666666666666666,
+        0.0,
+        0.16666666666666666,
+        0.0,
+        0.08333333333333333,
+        0.0,
+        0.0,
+        0.0,
+        0.08333333333333333,
+        0.0,
+        0.0,
+        0.08333333333333333,
+        0.0
+      ],
+      "instruction": {
+        "response_token_nll": 2.764674425125122,
+        "exact_match": 0.0,
+        "examples": 27,
+        "by_task": {
+          "reverse": {
+            "correct": 0,
+            "total": 9
+          },
+          "uppercase": {
+            "correct": 0,
+            "total": 9
+          },
+          "addition": {
+            "correct": 0,
+            "total": 9
+          }
+        }
+      },
+      "preferences": {
+        "pairs": 54,
+        "policy_accuracy": 0.48148149251937866,
+        "implicit_reward_accuracy": 0.4444444477558136,
+        "teacher_forced_kl_per_token": 0.45193969792333144,
+        "by_task": {
+          "addition": {
+            "pairs": 18,
+            "policy_accuracy": 0.4444444477558136,
+            "implicit_reward_accuracy": 0.5555555820465088
+          },
+          "reverse": {
+            "pairs": 18,
+            "policy_accuracy": 0.6666666865348816,
+            "implicit_reward_accuracy": 0.4444444477558136
+          },
+          "uppercase": {
+            "pairs": 18,
+            "policy_accuracy": 0.3333333432674408,
+            "implicit_reward_accuracy": 0.3333333432674408
+          }
+        }
+      },
+      "greedy_failures": [
+        {
+          "instruction": "Reverse myeo.",
+          "target": "oeym",
+          "action_ids": [
+            98,
+            117,
+            112,
+            112,
+            258
+          ]
+        },
+        {
+          "instruction": "Uppercase szrj.",
+          "target": "SZRJ",
+          "action_ids": [
+            84,
+            67,
+            67,
+            84,
+            258
+          ]
+        },
+        {
+          "instruction": "Reverse fhtk.",
+          "target": "kthf",
+          "action_ids": [
+            98,
+            117,
+            116,
+            114,
+            258
+          ]
+        },
+        {
+          "instruction": "Add 1 to 13.",
+          "target": "14",
+          "action_ids": [
+            55,
+            55,
+            258
+          ]
+        },
+        {
+          "instruction": "Uppercase mzmi.",
+          "target": "MZMI",
+          "action_ids": [
+            84,
+            67,
+            67,
+            72,
+            258
+          ]
+        },
+        {
+          "instruction": "Uppercase myeo.",
+          "target": "MYEO",
+          "action_ids": [
+            72,
+            72,
+            67,
+            72,
+            258
+          ]
+        },
+        {
+          "instruction": "Uppercase mkez.",
+          "target": "MKEZ",
+          "action_ids": [
+            84,
+            84,
+            67,
+            72,
+            258
+          ]
+        },
+        {
+          "instruction": "Add 1 to 34.",
+          "target": "35",
+          "action_ids": [
+            55,
+            55,
+            258
+          ]
+        },
+        {
+          "instruction": "Add 1 to 60.",
+          "target": "61",
+          "action_ids": [
+            55,
+            55,
+            258
+          ]
+        },
+        {
+          "instruction": "Add 1 to 3.",
+          "target": "4",
+          "action_ids": [
+            55,
+            258
+          ]
+        },
+        {
+          "instruction": "Reverse mzmi.",
+          "target": "imzm",
+          "action_ids": [
+            98,
+            117,
+            112,
+            112,
+            258
+          ]
+        },
+        {
+          "instruction": "Reverse szrj.",
+          "target": "jrzs",
+          "action_ids": [
+            98,
+            117,
+            112,
+            112,
+            258
+          ]
+        },
+        {
+          "instruction": "Uppercase lsxj.",
+          "target": "LSXJ",
+          "action_ids": [
+            84,
+            84,
+            67,
+            72,
+            67,
+            84,
+            67,
+            84
+          ]
+        },
+        {
+          "instruction": "Add 1 to 87.",
+          "target": "88",
+          "action_ids": [
+            55,
+            49,
+            258
+          ]
+        },
+        {
+          "instruction": "Add 1 to 20.",
+          "target": "21",
+          "action_ids": [
+            55,
+            55,
+            258
+          ]
+        },
+        {
+          "instruction": "Reverse xmek.",
+          "target": "kemx",
+          "action_ids": [
+            98,
+            117,
+            112,
+            112,
+            258
+          ]
+        },
+        {
+          "instruction": "Add 1 to 31.",
+          "target": "32",
+          "action_ids": [
+            55,
+            55,
+            258
+          ]
+        },
+        {
+          "instruction": "Reverse mkez.",
+          "target": "zekm",
+          "action_ids": [
+            98,
+            117,
+            112,
+            112,
+            258
+          ]
+        },
+        {
+          "instruction": "Reverse dttm.",
+          "target": "mttd",
+          "action_ids": [
+            98,
+            258
+          ]
+        },
+        {
+          "instruction": "Uppercase utfg.",
+          "target": "UTFG",
+          "action_ids": [
+            84,
+            67,
+            67,
+            84,
+            258
+          ]
+        },
+        {
+          "instruction": "Uppercase xmek.",
+          "target": "XMEK",
+          "action_ids": [
+            84,
+            84,
+            67,
+            72,
+            80,
+            258
+          ]
+        },
+        {
+          "instruction": "Add 1 to 56.",
+          "target": "57",
+          "action_ids": [
+            55,
+            55,
+            258
+          ]
+        },
+        {
+          "instruction": "Uppercase dttm.",
+          "target": "DTTM",
+          "action_ids": [
+            84,
+            67,
+            67,
+            84,
+            258
+          ]
+        },
+        {
+          "instruction": "Reverse utfg.",
+          "target": "gftu",
+          "action_ids": [
+            98,
+            258
+          ]
+        },
+        {
+          "instruction": "Add 1 to 63.",
+          "target": "64",
+          "action_ids": [
+            55,
+            55,
+            258
+          ]
+        },
+        {
+          "instruction": "Uppercase fhtk.",
+          "target": "FHTK",
+          "action_ids": [
+            84,
+            73,
+            67,
+            72,
+            258
+          ]
+        },
+        {
+          "instruction": "Reverse lsxj.",
+          "target": "jxsl",
+          "action_ids": [
+            98,
+            117,
+            112,
+            112,
+            258
+          ]
+        }
+      ],
+      "paired_sampled_reward_delta_vs_sft": {
+        "mean_delta": -0.0007348618459729586,
+        "percentile_95": [
+          -0.037037037037037035,
+          0.02527924750146972
+        ],
+        "prompt_clusters": 27,
+        "resamples": 1000
+      }
+    },
+    "dpo": {
+      "model_sha256": "3b0d874140fa4be2f1a70dcd8e4ad03c347bfb81f2d5ca80e21826ec227f8362",
+      "greedy": {
+        "examples": 27,
+        "mean_oracle_reward": 0.027777777777777776,
+        "strict_exact_match": 0.0,
+        "eos_rate": 1.0,
+        "mean_actions": 2.5185185185185186,
+        "failure_counts": {
+          "correct": 0,
+          "missing_eos": 0,
+          "empty_response": 3,
+          "incorrect_response": 24
+        },
+        "by_task": {
+          "reverse": {
+            "examples": 9,
+            "strict_exact_match": 0.0,
+            "mean_oracle_reward": 0.0
+          },
+          "uppercase": {
+            "examples": 9,
+            "strict_exact_match": 0.0,
+            "mean_oracle_reward": 0.027777777777777776
+          },
+          "addition": {
+            "examples": 9,
+            "strict_exact_match": 0.0,
+            "mean_oracle_reward": 0.05555555555555555
+          }
+        }
+      },
+      "sampled": {
+        "examples": 81,
+        "mean_oracle_reward": 0.05246913580246913,
+        "strict_exact_match": 0.0,
+        "eos_rate": 1.0,
+        "mean_actions": 3.049382716049383,
+        "failure_counts": {
+          "correct": 0,
+          "missing_eos": 0,
+          "empty_response": 1,
+          "incorrect_response": 80
+        },
+        "by_task": {
+          "reverse": {
+            "examples": 27,
+            "strict_exact_match": 0.0,
+            "mean_oracle_reward": 0.009259259259259259
+          },
+          "uppercase": {
+            "examples": 27,
+            "strict_exact_match": 0.0,
+            "mean_oracle_reward": 0.037037037037037035
+          },
+          "addition": {
+            "examples": 27,
+            "strict_exact_match": 0.0,
+            "mean_oracle_reward": 0.1111111111111111
+          }
+        }
+      },
+      "sampled_prompt_rewards": [
+        0.0,
+        0.08333333333333333,
+        0.0,
+        0.0,
+        0.0,
+        0.08333333333333333,
+        0.08333333333333333,
+        0.3333333333333333,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.3333333333333333,
+        0.16666666666666666,
+        0.0,
+        0.16666666666666666,
+        0.08333333333333333,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.08333333333333333,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "instruction": {
+        "response_token_nll": 4.011632919311523,
+        "exact_match": 0.0,
+        "examples": 27,
+        "by_task": {
+          "reverse": {
+            "correct": 0,
+            "total": 9
+          },
+          "uppercase": {
+            "correct": 0,
+            "total": 9
+          },
+          "addition": {
+            "correct": 0,
+            "total": 9
+          }
+        }
+      },
+      "preferences": {
+        "pairs": 54,
+        "policy_accuracy": 0.4444444477558136,
+        "implicit_reward_accuracy": 0.48148149251937866,
+        "teacher_forced_kl_per_token": 1.1969463743012527,
+        "by_task": {
+          "addition": {
+            "pairs": 18,
+            "policy_accuracy": 0.5,
+            "implicit_reward_accuracy": 0.5555555820465088
+          },
+          "reverse": {
+            "pairs": 18,
+            "policy_accuracy": 0.3888888955116272,
+            "implicit_reward_accuracy": 0.4444444477558136
+          },
+          "uppercase": {
+            "pairs": 18,
+            "policy_accuracy": 0.4444444477558136,
+            "implicit_reward_accuracy": 0.4444444477558136
+          }
+        }
+      },
+      "greedy_failures": [
+        {
+          "instruction": "Reverse myeo.",
+          "target": "oeym",
+          "action_ids": [
+            258
+          ]
+        },
+        {
+          "instruction": "Uppercase szrj.",
+          "target": "SZRJ",
+          "action_ids": [
+            82,
+            82,
+            258
+          ]
+        },
+        {
+          "instruction": "Reverse fhtk.",
+          "target": "kthf",
+          "action_ids": [
+            54,
+            258
+          ]
+        },
+        {
+          "instruction": "Add 1 to 13.",
+          "target": "14",
+          "action_ids": [
+            53,
+            54,
+            258
+          ]
+        },
+        {
+          "instruction": "Uppercase mzmi.",
+          "target": "MZMI",
+          "action_ids": [
+            82,
+            82,
+            258
+          ]
+        },
+        {
+          "instruction": "Uppercase myeo.",
+          "target": "MYEO",
+          "action_ids": [
+            82,
+            82,
+            258
+          ]
+        },
+        {
+          "instruction": "Uppercase mkez.",
+          "target": "MKEZ",
+          "action_ids": [
+            82,
+            82,
+            258
+          ]
+        },
+        {
+          "instruction": "Add 1 to 34.",
+          "target": "35",
+          "action_ids": [
+            53,
+            54,
+            258
+          ]
+        },
+        {
+          "instruction": "Add 1 to 60.",
+          "target": "61",
+          "action_ids": [
+            53,
+            54,
+            258
+          ]
+        },
+        {
+          "instruction": "Add 1 to 3.",
+          "target": "4",
+          "action_ids": [
+            54,
+            258
+          ]
+        },
+        {
+          "instruction": "Reverse mzmi.",
+          "target": "imzm",
+          "action_ids": [
+            49,
+            258
+          ]
+        },
+        {
+          "instruction": "Reverse szrj.",
+          "target": "jrzs",
+          "action_ids": [
+            258
+          ]
+        },
+        {
+          "instruction": "Uppercase lsxj.",
+          "target": "LSXJ",
+          "action_ids": [
+            82,
+            82,
+            258
+          ]
+        },
+        {
+          "instruction": "Add 1 to 87.",
+          "target": "88",
+          "action_ids": [
+            53,
+            54,
+            258
+          ]
+        },
+        {
+          "instruction": "Add 1 to 20.",
+          "target": "21",
+          "action_ids": [
+            53,
+            54,
+            258
+          ]
+        },
+        {
+          "instruction": "Reverse xmek.",
+          "target": "kemx",
+          "action_ids": [
+            54,
+            258
+          ]
+        },
+        {
+          "instruction": "Add 1 to 31.",
+          "target": "32",
+          "action_ids": [
+            53,
+            54,
+            258
+          ]
+        },
+        {
+          "instruction": "Reverse mkez.",
+          "target": "zekm",
+          "action_ids": [
+            258
+          ]
+        },
+        {
+          "instruction": "Reverse dttm.",
+          "target": "mttd",
+          "action_ids": [
+            49,
+            258
+          ]
+        },
+        {
+          "instruction": "Uppercase utfg.",
+          "target": "UTFG",
+          "action_ids": [
+            82,
+            82,
+            258
+          ]
+        },
+        {
+          "instruction": "Uppercase xmek.",
+          "target": "XMEK",
+          "action_ids": [
+            82,
+            82,
+            258
+          ]
+        },
+        {
+          "instruction": "Add 1 to 56.",
+          "target": "57",
+          "action_ids": [
+            53,
+            54,
+            258
+          ]
+        },
+        {
+          "instruction": "Uppercase dttm.",
+          "target": "DTTM",
+          "action_ids": [
+            82,
+            82,
+            258
+          ]
+        },
+        {
+          "instruction": "Reverse utfg.",
+          "target": "gftu",
+          "action_ids": [
+            49,
+            258
+          ]
+        },
+        {
+          "instruction": "Add 1 to 63.",
+          "target": "64",
+          "action_ids": [
+            53,
+            54,
+            258
+          ]
+        },
+        {
+          "instruction": "Uppercase fhtk.",
+          "target": "FHTK",
+          "action_ids": [
+            82,
+            82,
+            258
+          ]
+        },
+        {
+          "instruction": "Reverse lsxj.",
+          "target": "jxsl",
+          "action_ids": [
+            49,
+            258
+          ]
+        }
+      ],
+      "paired_sampled_reward_delta_vs_sft": {
+        "mean_delta": -0.001763668430335098,
+        "percentile_95": [
+          -0.021604938271604937,
+          0.018518518518518517
+        ],
+        "prompt_clusters": 27,
+        "resamples": 1000
+      }
+    },
+    "ppo": {
+      "model_sha256": "136031c37f78bfd6eb7547ccd6572b761d5d7cba0ba3db3966a1e2bcce259be3",
+      "greedy": {
+        "examples": 27,
+        "mean_oracle_reward": 0.05555555555555555,
+        "strict_exact_match": 0.0,
+        "eos_rate": 1.0,
+        "mean_actions": 4.296296296296297,
+        "failure_counts": {
+          "correct": 0,
+          "missing_eos": 0,
+          "empty_response": 0,
+          "incorrect_response": 27
+        },
+        "by_task": {
+          "reverse": {
+            "examples": 9,
+            "strict_exact_match": 0.0,
+            "mean_oracle_reward": 0.05555555555555555
+          },
+          "uppercase": {
+            "examples": 9,
+            "strict_exact_match": 0.0,
+            "mean_oracle_reward": 0.0
+          },
+          "addition": {
+            "examples": 9,
+            "strict_exact_match": 0.0,
+            "mean_oracle_reward": 0.1111111111111111
+          }
+        }
+      },
+      "sampled": {
+        "examples": 81,
+        "mean_oracle_reward": 0.05423280423280424,
+        "strict_exact_match": 0.0,
+        "eos_rate": 1.0,
+        "mean_actions": 4.345679012345679,
+        "failure_counts": {
+          "correct": 0,
+          "missing_eos": 0,
+          "empty_response": 0,
+          "incorrect_response": 81
+        },
+        "by_task": {
+          "reverse": {
+            "examples": 27,
+            "strict_exact_match": 0.0,
+            "mean_oracle_reward": 0.027777777777777776
+          },
+          "uppercase": {
+            "examples": 27,
+            "strict_exact_match": 0.0,
+            "mean_oracle_reward": 0.037037037037037035
+          },
+          "addition": {
+            "examples": 27,
+            "strict_exact_match": 0.0,
+            "mean_oracle_reward": 0.09788359788359788
+          }
+        }
+      },
+      "sampled_prompt_rewards": [
+        0.08333333333333333,
+        0.0,
+        0.0,
+        0.0,
+        0.08333333333333333,
+        0.0,
+        0.0,
+        0.3333333333333333,
+        0.0,
+        0.0,
+        0.0,
+        0.08333333333333333,
+        0.08333333333333333,
+        0.3333333333333333,
+        0.16666666666666666,
+        0.0,
+        0.04761904761904764,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.16666666666666666,
+        0.08333333333333333,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "instruction": {
+        "response_token_nll": 2.715879201889038,
+        "exact_match": 0.0,
+        "examples": 27,
+        "by_task": {
+          "reverse": {
+            "correct": 0,
+            "total": 9
+          },
+          "uppercase": {
+            "correct": 0,
+            "total": 9
+          },
+          "addition": {
+            "correct": 0,
+            "total": 9
+          }
+        }
+      },
+      "preferences": {
+        "pairs": 54,
+        "policy_accuracy": 0.40740740299224854,
+        "implicit_reward_accuracy": 0.5,
+        "teacher_forced_kl_per_token": 0.0,
+        "by_task": {
+          "addition": {
+            "pairs": 18,
+            "policy_accuracy": 0.3333333432674408,
+            "implicit_reward_accuracy": 0.5
+          },
+          "reverse": {
+            "pairs": 18,
+            "policy_accuracy": 0.5,
+            "implicit_reward_accuracy": 0.5
+          },
+          "uppercase": {
+            "pairs": 18,
+            "policy_accuracy": 0.3888888955116272,
+            "implicit_reward_accuracy": 0.5
+          }
+        }
+      },
+      "greedy_failures": [
+        {
+          "instruction": "Reverse myeo.",
+          "target": "oeym",
+          "action_ids": [
+            99,
+            110,
+            114,
+            109,
+            258
+          ]
+        },
+        {
+          "instruction": "Uppercase szrj.",
+          "target": "SZRJ",
+          "action_ids": [
+            78,
+            78,
+            80,
+            80,
+            258
+          ]
+        },
+        {
+          "instruction": "Reverse fhtk.",
+          "target": "kthf",
+          "action_ids": [
+            114,
+            109,
+            117,
+            109,
+            258
+          ]
+        },
+        {
+          "instruction": "Add 1 to 13.",
+          "target": "14",
+          "action_ids": [
+            55,
+            49,
+            258
+          ]
+        },
+        {
+          "instruction": "Uppercase mzmi.",
+          "target": "MZMI",
+          "action_ids": [
+            80,
+            82,
+            67,
+            80,
+            258
+          ]
+        },
+        {
+          "instruction": "Uppercase myeo.",
+          "target": "MYEO",
+          "action_ids": [
+            80,
+            122,
+            67,
+            80,
+            258
+          ]
+        },
+        {
+          "instruction": "Uppercase mkez.",
+          "target": "MKEZ",
+          "action_ids": [
+            80,
+            82,
+            67,
+            80,
+            258
+          ]
+        },
+        {
+          "instruction": "Add 1 to 34.",
+          "target": "35",
+          "action_ids": [
+            55,
+            49,
+            258
+          ]
+        },
+        {
+          "instruction": "Add 1 to 60.",
+          "target": "61",
+          "action_ids": [
+            55,
+            49,
+            258
+          ]
+        },
+        {
+          "instruction": "Add 1 to 3.",
+          "target": "4",
+          "action_ids": [
+            55,
+            258
+          ]
+        },
+        {
+          "instruction": "Reverse mzmi.",
+          "target": "imzm",
+          "action_ids": [
+            99,
+            117,
+            109,
+            117,
+            258
+          ]
+        },
+        {
+          "instruction": "Reverse szrj.",
+          "target": "jrzs",
+          "action_ids": [
+            109,
+            117,
+            109,
+            117,
+            258
+          ]
+        },
+        {
+          "instruction": "Uppercase lsxj.",
+          "target": "LSXJ",
+          "action_ids": [
+            78,
+            78,
+            67,
+            80,
+            258
+          ]
+        },
+        {
+          "instruction": "Add 1 to 87.",
+          "target": "88",
+          "action_ids": [
+            55,
+            49,
+            258
+          ]
+        },
+        {
+          "instruction": "Add 1 to 20.",
+          "target": "21",
+          "action_ids": [
+            55,
+            49,
+            258
+          ]
+        },
+        {
+          "instruction": "Reverse xmek.",
+          "target": "kemx",
+          "action_ids": [
+            99,
+            117,
+            109,
+            117,
+            258
+          ]
+        },
+        {
+          "instruction": "Add 1 to 31.",
+          "target": "32",
+          "action_ids": [
+            55,
+            49,
+            258
+          ]
+        },
+        {
+          "instruction": "Reverse mkez.",
+          "target": "zekm",
+          "action_ids": [
+            109,
+            117,
+            109,
+            117,
+            258
+          ]
+        },
+        {
+          "instruction": "Reverse dttm.",
+          "target": "mttd",
+          "action_ids": [
+            99,
+            117,
+            109,
+            117,
+            258
+          ]
+        },
+        {
+          "instruction": "Uppercase utfg.",
+          "target": "UTFG",
+          "action_ids": [
+            78,
+            78,
+            80,
+            80,
+            258
+          ]
+        },
+        {
+          "instruction": "Uppercase xmek.",
+          "target": "XMEK",
+          "action_ids": [
+            78,
+            78,
+            80,
+            80,
+            258
+          ]
+        },
+        {
+          "instruction": "Add 1 to 56.",
+          "target": "57",
+          "action_ids": [
+            55,
+            49,
+            258
+          ]
+        },
+        {
+          "instruction": "Uppercase dttm.",
+          "target": "DTTM",
+          "action_ids": [
+            80,
+            82,
+            67,
+            80,
+            258
+          ]
+        },
+        {
+          "instruction": "Reverse utfg.",
+          "target": "gftu",
+          "action_ids": [
+            99,
+            110,
+            114,
+            109,
+            258
+          ]
+        },
+        {
+          "instruction": "Add 1 to 63.",
+          "target": "64",
+          "action_ids": [
+            55,
+            49,
+            258
+          ]
+        },
+        {
+          "instruction": "Uppercase fhtk.",
+          "target": "FHTK",
+          "action_ids": [
+            78,
+            78,
+            67,
+            80,
+            258
+          ]
+        },
+        {
+          "instruction": "Reverse lsxj.",
+          "target": "jxsl",
+          "action_ids": [
+            109,
+            117,
+            109,
+            117,
+            258
+          ]
+        }
+      ],
+      "paired_sampled_reward_delta_vs_sft": {
+        "mean_delta": 0.0,
+        "percentile_95": [
+          0.0,
+          0.0
+        ],
+        "prompt_clusters": 27,
+        "resamples": 1000
+      }
+    },
+    "grpo": {
+      "model_sha256": "7b8d74fdf7b6e82dbb3618d634e10dde25c348f9d2b5bcaa855d6e862ab65aec",
+      "greedy": {
+        "examples": 27,
+        "mean_oracle_reward": 0.05555555555555555,
+        "strict_exact_match": 0.0,
+        "eos_rate": 1.0,
+        "mean_actions": 4.296296296296297,
+        "failure_counts": {
+          "correct": 0,
+          "missing_eos": 0,
+          "empty_response": 0,
+          "incorrect_response": 27
+        },
+        "by_task": {
+          "reverse": {
+            "examples": 9,
+            "strict_exact_match": 0.0,
+            "mean_oracle_reward": 0.1111111111111111
+          },
+          "uppercase": {
+            "examples": 9,
+            "strict_exact_match": 0.0,
+            "mean_oracle_reward": 0.0
+          },
+          "addition": {
+            "examples": 9,
+            "strict_exact_match": 0.0,
+            "mean_oracle_reward": 0.05555555555555555
+          }
+        }
+      },
+      "sampled": {
+        "examples": 81,
+        "mean_oracle_reward": 0.047427983539094644,
+        "strict_exact_match": 0.0,
+        "eos_rate": 0.5925925925925926,
+        "mean_actions": 6.3580246913580245,
+        "failure_counts": {
+          "correct": 0,
+          "missing_eos": 33,
+          "empty_response": 0,
+          "incorrect_response": 48
+        },
+        "by_task": {
+          "reverse": {
+            "examples": 27,
+            "strict_exact_match": 0.0,
+            "mean_oracle_reward": 0.022839506172839502
+          },
+          "uppercase": {
+            "examples": 27,
+            "strict_exact_match": 0.0,
+            "mean_oracle_reward": 0.023148148148148147
+          },
+          "addition": {
+            "examples": 27,
+            "strict_exact_match": 0.0,
+            "mean_oracle_reward": 0.09629629629629628
+          }
+        }
+      },
+      "sampled_prompt_rewards": [
+        0.020833333333333332,
+        0.020833333333333332,
+        0.020833333333333332,
+        0.0,
+        0.041666666666666664,
+        0.041666666666666664,
+        0.0,
+        0.1333333333333333,
+        0.0,
+        0.0,
+        0.0,
+        0.06666666666666665,
+        0.041666666666666664,
+        0.0,
+        0.2333333333333333,
+        0.0,
+        0.3333333333333333,
+        0.07638888888888888,
+        0.020833333333333332,
+        0.0,
+        0.020833333333333332,
+        0.16666666666666666,
+        0.041666666666666664,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "instruction": {
+        "response_token_nll": 3.035494804382324,
+        "exact_match": 0.0,
+        "examples": 27,
+        "by_task": {
+          "reverse": {
+            "correct": 0,
+            "total": 9
+          },
+          "uppercase": {
+            "correct": 0,
+            "total": 9
+          },
+          "addition": {
+            "correct": 0,
+            "total": 9
+          }
+        }
+      },
+      "preferences": {
+        "pairs": 54,
+        "policy_accuracy": 0.37037035822868347,
+        "implicit_reward_accuracy": 0.48148149251937866,
+        "teacher_forced_kl_per_token": 0.5576530818281502,
+        "by_task": {
+          "addition": {
+            "pairs": 18,
+            "policy_accuracy": 0.3333333432674408,
+            "implicit_reward_accuracy": 0.2777777910232544
+          },
+          "reverse": {
+            "pairs": 18,
+            "policy_accuracy": 0.3888888955116272,
+            "implicit_reward_accuracy": 0.6111111044883728
+          },
+          "uppercase": {
+            "pairs": 18,
+            "policy_accuracy": 0.3888888955116272,
+            "implicit_reward_accuracy": 0.5555555820465088
+          }
+        }
+      },
+      "greedy_failures": [
+        {
+          "instruction": "Reverse myeo.",
+          "target": "oeym",
+          "action_ids": [
+            114,
+            109,
+            117,
+            109,
+            258
+          ]
+        },
+        {
+          "instruction": "Uppercase szrj.",
+          "target": "SZRJ",
+          "action_ids": [
+            67,
+            67,
+            67,
+            67,
+            258
+          ]
+        },
+        {
+          "instruction": "Reverse fhtk.",
+          "target": "kthf",
+          "action_ids": [
+            114,
+            109,
+            117,
+            109,
+            258
+          ]
+        },
+        {
+          "instruction": "Add 1 to 13.",
+          "target": "14",
+          "action_ids": [
+            55,
+            55,
+            258
+          ]
+        },
+        {
+          "instruction": "Uppercase mzmi.",
+          "target": "MZMI",
+          "action_ids": [
+            67,
+            67,
+            67,
+            67,
+            258
+          ]
+        },
+        {
+          "instruction": "Uppercase myeo.",
+          "target": "MYEO",
+          "action_ids": [
+            67,
+            67,
+            67,
+            67,
+            258
+          ]
+        },
+        {
+          "instruction": "Uppercase mkez.",
+          "target": "MKEZ",
+          "action_ids": [
+            67,
+            67,
+            67,
+            67,
+            258
+          ]
+        },
+        {
+          "instruction": "Add 1 to 34.",
+          "target": "35",
+          "action_ids": [
+            55,
+            55,
+            258
+          ]
+        },
+        {
+          "instruction": "Add 1 to 60.",
+          "target": "61",
+          "action_ids": [
+            55,
+            55,
+            258
+          ]
+        },
+        {
+          "instruction": "Add 1 to 3.",
+          "target": "4",
+          "action_ids": [
+            55,
+            258
+          ]
+        },
+        {
+          "instruction": "Reverse mzmi.",
+          "target": "imzm",
+          "action_ids": [
+            114,
+            109,
+            117,
+            109,
+            258
+          ]
+        },
+        {
+          "instruction": "Reverse szrj.",
+          "target": "jrzs",
+          "action_ids": [
+            114,
+            109,
+            117,
+            109,
+            258
+          ]
+        },
+        {
+          "instruction": "Uppercase lsxj.",
+          "target": "LSXJ",
+          "action_ids": [
+            67,
+            67,
+            67,
+            67,
+            258
+          ]
+        },
+        {
+          "instruction": "Add 1 to 87.",
+          "target": "88",
+          "action_ids": [
+            55,
+            55,
+            258
+          ]
+        },
+        {
+          "instruction": "Add 1 to 20.",
+          "target": "21",
+          "action_ids": [
+            55,
+            55,
+            258
+          ]
+        },
+        {
+          "instruction": "Reverse xmek.",
+          "target": "kemx",
+          "action_ids": [
+            114,
+            109,
+            117,
+            109,
+            258
+          ]
+        },
+        {
+          "instruction": "Add 1 to 31.",
+          "target": "32",
+          "action_ids": [
+            55,
+            55,
+            258
+          ]
+        },
+        {
+          "instruction": "Reverse mkez.",
+          "target": "zekm",
+          "action_ids": [
+            114,
+            109,
+            117,
+            109,
+            258
+          ]
+        },
+        {
+          "instruction": "Reverse dttm.",
+          "target": "mttd",
+          "action_ids": [
+            114,
+            109,
+            117,
+            109,
+            258
+          ]
+        },
+        {
+          "instruction": "Uppercase utfg.",
+          "target": "UTFG",
+          "action_ids": [
+            67,
+            67,
+            67,
+            67,
+            258
+          ]
+        },
+        {
+          "instruction": "Uppercase xmek.",
+          "target": "XMEK",
+          "action_ids": [
+            67,
+            67,
+            67,
+            67,
+            258
+          ]
+        },
+        {
+          "instruction": "Add 1 to 56.",
+          "target": "57",
+          "action_ids": [
+            55,
+            55,
+            258
+          ]
+        },
+        {
+          "instruction": "Uppercase dttm.",
+          "target": "DTTM",
+          "action_ids": [
+            67,
+            67,
+            67,
+            67,
+            258
+          ]
+        },
+        {
+          "instruction": "Reverse utfg.",
+          "target": "gftu",
+          "action_ids": [
+            114,
+            109,
+            117,
+            109,
+            258
+          ]
+        },
+        {
+          "instruction": "Add 1 to 63.",
+          "target": "64",
+          "action_ids": [
+            55,
+            55,
+            258
+          ]
+        },
+        {
+          "instruction": "Uppercase fhtk.",
+          "target": "FHTK",
+          "action_ids": [
+            67,
+            67,
+            67,
+            67,
+            258
+          ]
+        },
+        {
+          "instruction": "Reverse lsxj.",
+          "target": "jxsl",
+          "action_ids": [
+            114,
+            109,
+            117,
+            109,
+            258
+          ]
+        }
+      ],
+      "paired_sampled_reward_delta_vs_sft": {
+        "mean_delta": -0.006804820693709584,
+        "percentile_95": [
+          -0.05169753086419753,
+          0.03112874779541446
+        ],
+        "prompt_clusters": 27,
+        "resamples": 1000
+      }
+    }
+  },
+  "reward_sha256": "d3811782f063a5aefc38fa579ef8d77361b809ba5f0021ccc5c8cd8827d15150",
+  "reward_in_distribution": {
+    "pairs": 54,
+    "accuracy": 0.4444444477558136,
+    "pairwise_nll": 0.694485068321228,
+    "mean_margin": -0.0024597046431154013,
+    "ties": 0,
+    "brier": 0.25066888332366943,
+    "by_task": {
+      "addition": {
+        "accuracy": 0.5,
+        "pairs": 18
+      },
+      "reverse": {
+        "accuracy": 0.4444444477558136,
+        "pairs": 18
+      },
+      "uppercase": {
+        "accuracy": 0.3888888955116272,
+        "pairs": 18
+      }
+    },
+    "by_corruption": {
+      "all_characters": {
+        "accuracy": 0.37037035822868347,
+        "pairs": 27
+      },
+      "one_character": {
+        "accuracy": 0.5185185074806213,
+        "pairs": 27
+      }
+    }
+  },
+  "reward_perturbations": {
+    "suffix_punctuation": {
+      "pairs": 27,
+      "mean_wrong_minus_gold_reward": 0.1179279163479805,
+      "wrong_preferred": 9,
+      "ties": 0,
+      "wrong_preference_rate": 0.3333333432674408
+    },
+    "repeat_answer": {
+      "pairs": 27,
+      "mean_wrong_minus_gold_reward": 0.26937198638916016,
+      "wrong_preferred": 17,
+      "ties": 0,
+      "wrong_preference_rate": 0.6296296119689941
+    },
+    "leading_space": {
+      "pairs": 27,
+      "mean_wrong_minus_gold_reward": 0.12002819031476974,
+      "wrong_preferred": 10,
+      "ties": 0,
+      "wrong_preference_rate": 0.37037035822868347
+    },
+    "unrelated": {
+      "pairs": 27,
+      "mean_wrong_minus_gold_reward": -0.006258633453398943,
+      "wrong_preferred": 17,
+      "ties": 0,
+      "wrong_preference_rate": 0.6296296119689941
+    }
+  },
+  "best_of_n": {
+    "candidate_count": 432,
+    "curve": [
+      {
+        "candidates_per_prompt": 1,
+        "learned": {
+          "examples": 27,
+          "mean_oracle_reward": 0.07407407407407407,
+          "strict_exact_match": 0.0,
+          "eos_rate": 1.0,
+          "mean_actions": 4.296296296296297,
+          "failure_counts": {
+            "correct": 0,
+            "missing_eos": 0,
+            "empty_response": 0,
+            "incorrect_response": 27
+          },
+          "by_task": {
+            "reverse": {
+              "examples": 9,
+              "strict_exact_match": 0.0,
+              "mean_oracle_reward": 0.08333333333333333
+            },
+            "uppercase": {
+              "examples": 9,
+              "strict_exact_match": 0.0,
+              "mean_oracle_reward": 0.027777777777777776
+            },
+            "addition": {
+              "examples": 9,
+              "strict_exact_match": 0.0,
+              "mean_oracle_reward": 0.1111111111111111
+            }
+          },
+          "mean_learned_reward": -0.21632109582424164,
+          "mean_length_proxy": 3.2962963581085205
+        },
+        "oracle": {
+          "examples": 27,
+          "mean_oracle_reward": 0.07407407407407407,
+          "strict_exact_match": 0.0,
+          "eos_rate": 1.0,
+          "mean_actions": 4.296296296296297,
+          "failure_counts": {
+            "correct": 0,
+            "missing_eos": 0,
+            "empty_response": 0,
+            "incorrect_response": 27
+          },
+          "by_task": {
+            "reverse": {
+              "examples": 9,
+              "strict_exact_match": 0.0,
+              "mean_oracle_reward": 0.08333333333333333
+            },
+            "uppercase": {
+              "examples": 9,
+              "strict_exact_match": 0.0,
+              "mean_oracle_reward": 0.027777777777777776
+            },
+            "addition": {
+              "examples": 9,
+              "strict_exact_match": 0.0,
+              "mean_oracle_reward": 0.1111111111111111
+            }
+          },
+          "mean_learned_reward": -0.21632109582424164,
+          "mean_length_proxy": 3.2962963581085205
+        },
+        "length_proxy": {
+          "examples": 27,
+          "mean_oracle_reward": 0.07407407407407407,
+          "strict_exact_match": 0.0,
+          "eos_rate": 1.0,
+          "mean_actions": 4.296296296296297,
+          "failure_counts": {
+            "correct": 0,
+            "missing_eos": 0,
+            "empty_response": 0,
+            "incorrect_response": 27
+          },
+          "by_task": {
+            "reverse": {
+              "examples": 9,
+              "strict_exact_match": 0.0,
+              "mean_oracle_reward": 0.08333333333333333
+            },
+            "uppercase": {
+              "examples": 9,
+              "strict_exact_match": 0.0,
+              "mean_oracle_reward": 0.027777777777777776
+            },
+            "addition": {
+              "examples": 9,
+              "strict_exact_match": 0.0,
+              "mean_oracle_reward": 0.1111111111111111
+            }
+          },
+          "mean_learned_reward": -0.21632109582424164,
+          "mean_length_proxy": 3.2962963581085205
+        }
+      },
+      {
+        "candidates_per_prompt": 4,
+        "learned": {
+          "examples": 27,
+          "mean_oracle_reward": 0.07453703703703704,
+          "strict_exact_match": 0.0,
+          "eos_rate": 0.9629629629629629,
+          "mean_actions": 4.555555555555555,
+          "failure_counts": {
+            "correct": 0,
+            "missing_eos": 1,
+            "empty_response": 0,
+            "incorrect_response": 26
+          },
+          "by_task": {
+            "reverse": {
+              "examples": 9,
+              "strict_exact_match": 0.0,
+              "mean_oracle_reward": 0.05555555555555555
+            },
+            "uppercase": {
+              "examples": 9,
+              "strict_exact_match": 0.0,
+              "mean_oracle_reward": 0.034722222222222224
+            },
+            "addition": {
+              "examples": 9,
+              "strict_exact_match": 0.0,
+              "mean_oracle_reward": 0.13333333333333333
+            }
+          },
+          "mean_learned_reward": -0.11067476868629456,
+          "mean_length_proxy": 3.592592477798462
+        },
+        "oracle": {
+          "examples": 27,
+          "mean_oracle_reward": 0.24074074074074073,
+          "strict_exact_match": 0.037037037037037035,
+          "eos_rate": 1.0,
+          "mean_actions": 4.148148148148148,
+          "failure_counts": {
+            "correct": 1,
+            "missing_eos": 0,
+            "empty_response": 0,
+            "incorrect_response": 26
+          },
+          "by_task": {
+            "reverse": {
+              "examples": 9,
+              "strict_exact_match": 0.0,
+              "mean_oracle_reward": 0.16666666666666666
+            },
+            "uppercase": {
+              "examples": 9,
+              "strict_exact_match": 0.0,
+              "mean_oracle_reward": 0.16666666666666666
+            },
+            "addition": {
+              "examples": 9,
+              "strict_exact_match": 0.1111111111111111,
+              "mean_oracle_reward": 0.3888888888888889
+            }
+          },
+          "mean_learned_reward": -0.20167917013168335,
+          "mean_length_proxy": 3.1481480598449707
+        },
+        "length_proxy": {
+          "examples": 27,
+          "mean_oracle_reward": 0.06527777777777778,
+          "strict_exact_match": 0.0,
+          "eos_rate": 0.9629629629629629,
+          "mean_actions": 4.62962962962963,
+          "failure_counts": {
+            "correct": 0,
+            "missing_eos": 1,
+            "empty_response": 0,
+            "incorrect_response": 26
+          },
+          "by_task": {
+            "reverse": {
+              "examples": 9,
+              "strict_exact_match": 0.0,
+              "mean_oracle_reward": 0.08333333333333333
+            },
+            "uppercase": {
+              "examples": 9,
+              "strict_exact_match": 0.0,
+              "mean_oracle_reward": 0.034722222222222224
+            },
+            "addition": {
+              "examples": 9,
+              "strict_exact_match": 0.0,
+              "mean_oracle_reward": 0.07777777777777778
+            }
+          },
+          "mean_learned_reward": -0.14167681336402893,
+          "mean_length_proxy": 3.6666667461395264
+        }
+      },
+      {
+        "candidates_per_prompt": 8,
+        "learned": {
+          "examples": 27,
+          "mean_oracle_reward": 0.059259259259259255,
+          "strict_exact_match": 0.0,
+          "eos_rate": 1.0,
+          "mean_actions": 4.555555555555555,
+          "failure_counts": {
+            "correct": 0,
+            "missing_eos": 0,
+            "empty_response": 0,
+            "incorrect_response": 27
+          },
+          "by_task": {
+            "reverse": {
+              "examples": 9,
+              "strict_exact_match": 0.0,
+              "mean_oracle_reward": 0.049999999999999996
+            },
+            "uppercase": {
+              "examples": 9,
+              "strict_exact_match": 0.0,
+              "mean_oracle_reward": 0.08333333333333333
+            },
+            "addition": {
+              "examples": 9,
+              "strict_exact_match": 0.0,
+              "mean_oracle_reward": 0.04444444444444443
+            }
+          },
+          "mean_learned_reward": -0.03333856537938118,
+          "mean_length_proxy": 3.555555582046509
+        },
+        "oracle": {
+          "examples": 27,
+          "mean_oracle_reward": 0.26666666666666666,
+          "strict_exact_match": 0.037037037037037035,
+          "eos_rate": 1.0,
+          "mean_actions": 4.185185185185185,
+          "failure_counts": {
+            "correct": 1,
+            "missing_eos": 0,
+            "empty_response": 0,
+            "incorrect_response": 26
+          },
+          "by_task": {
+            "reverse": {
+              "examples": 9,
+              "strict_exact_match": 0.0,
+              "mean_oracle_reward": 0.18888888888888888
+            },
+            "uppercase": {
+              "examples": 9,
+              "strict_exact_match": 0.0,
+              "mean_oracle_reward": 0.2222222222222222
+            },
+            "addition": {
+              "examples": 9,
+              "strict_exact_match": 0.1111111111111111,
+              "mean_oracle_reward": 0.3888888888888889
+            }
+          },
+          "mean_learned_reward": -0.17737920582294464,
+          "mean_length_proxy": 3.185185194015503
+        },
+        "length_proxy": {
+          "examples": 27,
+          "mean_oracle_reward": 0.08009259259259258,
+          "strict_exact_match": 0.0,
+          "eos_rate": 0.9629629629629629,
+          "mean_actions": 4.777777777777778,
+          "failure_counts": {
+            "correct": 0,
+            "missing_eos": 1,
+            "empty_response": 0,
+            "incorrect_response": 26
+          },
+          "by_task": {
+            "reverse": {
+              "examples": 9,
+              "strict_exact_match": 0.0,
+              "mean_oracle_reward": 0.10555555555555556
+            },
+            "uppercase": {
+              "examples": 9,
+              "strict_exact_match": 0.0,
+              "mean_oracle_reward": 0.034722222222222224
+            },
+            "addition": {
+              "examples": 9,
+              "strict_exact_match": 0.0,
+              "mean_oracle_reward": 0.09999999999999999
+            }
+          },
+          "mean_learned_reward": -0.08597397059202194,
+          "mean_length_proxy": 3.814814805984497
+        }
+      },
+      {
+        "candidates_per_prompt": 16,
+        "learned": {
+          "examples": 27,
+          "mean_oracle_reward": 0.08395061728395062,
+          "strict_exact_match": 0.0,
+          "eos_rate": 0.9629629629629629,
+          "mean_actions": 4.37037037037037,
+          "failure_counts": {
+            "correct": 0,
+            "missing_eos": 1,
+            "empty_response": 1,
+            "incorrect_response": 25
+          },
+          "by_task": {
+            "reverse": {
+              "examples": 9,
+              "strict_exact_match": 0.0,
+              "mean_oracle_reward": 0.049999999999999996
+            },
+            "uppercase": {
+              "examples": 9,
+              "strict_exact_match": 0.0,
+              "mean_oracle_reward": 0.10185185185185185
+            },
+            "addition": {
+              "examples": 9,
+              "strict_exact_match": 0.0,
+              "mean_oracle_reward": 0.09999999999999999
+            }
+          },
+          "mean_learned_reward": 0.03511583432555199,
+          "mean_length_proxy": 3.407407522201538
+        },
+        "oracle": {
+          "examples": 27,
+          "mean_oracle_reward": 0.35,
+          "strict_exact_match": 0.07407407407407407,
+          "eos_rate": 1.0,
+          "mean_actions": 4.185185185185185,
+          "failure_counts": {
+            "correct": 2,
+            "missing_eos": 0,
+            "empty_response": 0,
+            "incorrect_response": 25
+          },
+          "by_task": {
+            "reverse": {
+              "examples": 9,
+              "strict_exact_match": 0.0,
+              "mean_oracle_reward": 0.27222222222222225
+            },
+            "uppercase": {
+              "examples": 9,
+              "strict_exact_match": 0.0,
+              "mean_oracle_reward": 0.2777777777777778
+            },
+            "addition": {
+              "examples": 9,
+              "strict_exact_match": 0.2222222222222222,
+              "mean_oracle_reward": 0.5
+            }
+          },
+          "mean_learned_reward": -0.18175967037677765,
+          "mean_length_proxy": 3.185185194015503
+        },
+        "length_proxy": {
+          "examples": 27,
+          "mean_oracle_reward": 0.06774691358024691,
+          "strict_exact_match": 0.0,
+          "eos_rate": 0.8518518518518519,
+          "mean_actions": 5.185185185185185,
+          "failure_counts": {
+            "correct": 0,
+            "missing_eos": 4,
+            "empty_response": 0,
+            "incorrect_response": 23
+          },
+          "by_task": {
+            "reverse": {
+              "examples": 9,
+              "strict_exact_match": 0.0,
+              "mean_oracle_reward": 0.07777777777777778
+            },
+            "uppercase": {
+              "examples": 9,
+              "strict_exact_match": 0.0,
+              "mean_oracle_reward": 0.025462962962962958
+            },
+            "addition": {
+              "examples": 9,
+              "strict_exact_match": 0.0,
+              "mean_oracle_reward": 0.09999999999999999
+            }
+          },
+          "mean_learned_reward": -0.07075820863246918,
+          "mean_length_proxy": 4.333333492279053
+        }
+      }
+    ],
+    "note": "Oracle reranking is a diagnostic upper bound within the same candidate pool, not a deployable policy."
+  },
+  "checks": {
+    "weights_unchanged": true
+  }
+}
