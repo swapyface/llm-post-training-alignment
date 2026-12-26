@@ -59,8 +59,11 @@ class Decoder(nn.Module):
             if isinstance(module, nn.Linear) and module.bias is not None:
                 nn.init.zeros_(module.bias)
 
-    def forward(self, tokens):
+    def hidden(self, tokens):
         if tokens.ndim != 2 or tokens.dtype != torch.long or not 0 < tokens.shape[1] <= self.cfg.context:
             raise ValueError("expected nonempty int64 token batch with valid context")
         x = self.token(tokens) + self.position(torch.arange(tokens.shape[1], device=tokens.device))
-        return self.output(self.norm(self.blocks(x)))
+        return self.norm(self.blocks(x))
+
+    def forward(self, tokens):
+        return self.output(self.hidden(tokens))

@@ -1,6 +1,6 @@
 # LLM Post-Training & Alignment Framework
 
-A CPU-first experimental PyTorch framework for studying instruction tuning, preference learning and alignment. v0.4 includes a deterministic causal-decoder baseline, supervised fine-tuning (SFT), low-rank adaptation (LoRA), pairwise preference reward modeling, and Direct Preference Optimization (DPO) implemented directly in PyTorch. It is not a pretrained general-purpose LLM. Online reinforcement learning is planned.
+A CPU-first experimental PyTorch framework for studying instruction tuning, preference learning and alignment. v0.5 includes a deterministic causal-decoder baseline, supervised fine-tuning (SFT), low-rank adaptation (LoRA), pairwise preference reward modeling, Direct Preference Optimization (DPO), and online Proximal Policy Optimization (PPO) implemented directly in PyTorch. It is not a pretrained general-purpose LLM. Group Relative Policy Optimization (GRPO) is planned.
 
 ## Run
 
@@ -12,6 +12,7 @@ llm-align-baseline --steps 60 --checkpoint checkpoints/base.pt --output results/
 llm-align-sft --base checkpoints/base.pt --steps 200 --batch 8 --eval-every 20 --output-dir checkpoints/sft --output results/sft.json
 llm-align-reward --sft checkpoints/sft/sft-full.pt --steps 200 --batch 16 --checkpoint checkpoints/reward.pt --output results/reward.json
 llm-align-dpo --sft checkpoints/sft/sft-full.pt --steps 200 --batch 16 --checkpoint checkpoints/dpo.pt --output results/dpo.json
+llm-align-ppo --sft checkpoints/sft/sft-full.pt --iterations 60 --batch 16 --checkpoint checkpoints/ppo.pt --output results/ppo.json
 ```
 
 ## Technical design
@@ -108,6 +109,31 @@ not sampled policy trajectories. This is a single synthetic run, not a
 claim that DPO improves model quality. The checkpoint reload and frozen
 reference checks passed; throughput was 486 training pairs/s.
 
+## Online PPO (v0.5)
+
+[Algorithm and protocol](docs/ppo.md) · [Raw CPU report](benchmarks/ppo-cpu-reference.json)
+
+The actor-critic samples actual byte/EOS responses, computes GAE, applies
+a sampled reference KL penalty and optimizes a clipped PPO surrogate.
+The default terminal reward is edit similarity with an EOS requirement
+for strict success; a frozen learned reward is optional. The reference run
+uses 60 iterations, 16 rollouts each, two update epochs per batch.
+
+| Held-out metric | SFT | Selected PPO |
+| --- | ---: | ---: |
+| Greedy oracle reward | 0.05556 | 0.05556 |
+| Fixed-seed sampled oracle reward | 0.06085 | 0.06085 |
+| Strict greedy exact match | 0/27 | 0/27 |
+| Strict sampled exact match | 0/27 | 0/27 |
+| Instruction response NLL | 2.71588 | 2.71588 |
+
+The PPO training updates change the actor, but no checkpoint exceeds the
+initial validation oracle reward of 0.08333. Iteration zero is selected,
+so the selected PPO checkpoint is identical to SFT. This is a negative
+experimental result, included without test-set tuning. The run exercises
+online RL with an oracle proxy, not RL from human feedback. A learned
+reward path is implemented but not used in this reference result.
+
 ## Roadmap
 
 | Milestone | Scope |
@@ -116,9 +142,9 @@ reference checks passed; throughput was 486 training pairs/s.
 | v0.2 | Supervised fine-tuning and LoRA (implemented) |
 | v0.3 | Preferences and reward modeling (implemented) |
 | v0.4 | DPO (implemented) |
-| v0.5 | PPO |
+| v0.5 | PPO (implemented) |
 | v0.6 | GRPO |
 | v0.7 | Comparative evaluation and reward hacking experiments |
 | v1.0 | Profiling, Docker, CI and documentation |
 
-No external model, paid API or GPU required for v0.1–v0.4.
+No external model, paid API or GPU required for v0.1–v0.5.
