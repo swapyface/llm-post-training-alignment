@@ -1,6 +1,6 @@
 # LLM Post-Training & Alignment Framework
 
-A CPU-first experimental PyTorch framework for studying instruction tuning, preference learning and alignment. v0.2 includes a deterministic causal-decoder baseline, supervised fine-tuning (SFT), and low-rank adaptation (LoRA) implemented directly in PyTorch. It is not a pretrained general-purpose LLM. Preference learning and reinforcement learning are planned.
+A CPU-first experimental PyTorch framework for studying instruction tuning, preference learning and alignment. v0.3 includes a deterministic causal-decoder baseline, supervised fine-tuning (SFT), low-rank adaptation (LoRA), and pairwise preference reward modeling implemented directly in PyTorch. It is not a pretrained general-purpose LLM. Preference policy optimization and reinforcement learning are planned.
 
 ## Run
 
@@ -10,6 +10,7 @@ python -m pip install -e . --no-deps
 python -m unittest discover -s tests -v
 llm-align-baseline --steps 60 --checkpoint checkpoints/base.pt --output results/baseline.json
 llm-align-sft --base checkpoints/base.pt --steps 200 --batch 8 --eval-every 20 --output-dir checkpoints/sft --output results/sft.json
+llm-align-reward --sft checkpoints/sft/sft-full.pt --steps 200 --batch 16 --checkpoint checkpoints/reward.pt --output results/reward.json
 ```
 
 ## Technical design
@@ -56,17 +57,42 @@ From the same base checkpoint, both variants receive 200 AdamW updates with iden
 
 LoRA uses 82.6% fewer trainable parameters and optimizer tensor bytes than full SFT, with a held-out NLL difference of 0.0488. The adapter alone needs the exact base checkpoint to load. These are tensor-payload measurements, not peak process or GPU memory. Lower NLL does not establish instruction-following success: neither variant gets a test example exactly correct. CPU throughput is illustrative and LoRA was slower in this run.
 
+## Preference reward modeling (v0.3)
+
+[Architecture and protocol](docs/reward.md) · [Raw CPU report](benchmarks/reward-cpu-reference.json)
+
+A 72,192-parameter reward model copies the SFT backbone and learns a scalar EOS
+score with Bradley–Terry ranking loss. There are 252 training, 54 validation and
+54 test pairs (two incorrect, equal-length candidates per prompt). All pairs
+from a prompt remain within its original SFT split. Train for 200 steps with
+batch size 16, selecting on validation pairwise NLL (step 20 in this run).
+
+| Held-out metric | Constant scores | Initial random head | Selected reward model |
+| --- | ---: | ---: | ---: |
+| Pair ranking accuracy | 50.00% | 55.56% | 44.44% |
+| Pairwise NLL | 0.69315 | 0.69293 | 0.69449 |
+| Brier score | 0.25000 | 0.24989 | 0.25067 |
+
+The selected model ranks only 24 of 54 held-out pairs correctly, below chance
+and below its initial random head. Training throughput was 503 pairs/s on one
+CPU thread. Adapter-independent reward checkpoint reload is exact and source
+weights remain unchanged. This negative result is intentionally preserved:
+the tiny model cannot reliably discriminate these hard correctness negatives.
+Do not interpret it as evidence of human-alignment capability or use this
+reward model as a trusted policy-quality metric. Later RL experiments need
+independent ground-truth evaluation. No hyperparameter tuning on test data.
+
 ## Roadmap
 
 | Milestone | Scope |
 | --- | --- |
 | v0.1 | Foundation and pre-alignment baseline (implemented) |
 | v0.2 | Supervised fine-tuning and LoRA (implemented) |
-| v0.3 | Preferences and reward modeling |
+| v0.3 | Preferences and reward modeling (implemented) |
 | v0.4 | DPO |
 | v0.5 | PPO |
 | v0.6 | GRPO |
 | v0.7 | Comparative evaluation and reward hacking experiments |
 | v1.0 | Profiling, Docker, CI and documentation |
 
-No external model, paid API or GPU required for v0.1–v0.2.
+No external model, paid API or GPU required for v0.1–v0.3.
