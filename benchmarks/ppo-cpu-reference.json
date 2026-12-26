@@ -1,0 +1,1175 @@
+{
+  "schema_version": 1,
+  "model": {
+    "context": 64,
+    "width": 48,
+    "heads": 4,
+    "layers": 2
+  },
+  "source_sha256": "136031c37f78bfd6eb7547ccd6572b761d5d7cba0ba3db3966a1e2bcce259be3",
+  "reward_mode": "oracle_edit_similarity",
+  "reward_sha256": null,
+  "environment": {
+    "python": "3.12.16",
+    "torch": "2.5.1+cpu"
+  },
+  "workload": {
+    "iterations": 60,
+    "batch": 16,
+    "epochs": 2,
+    "max_new": 8,
+    "lr": 0.0003,
+    "kl_beta": 0.05,
+    "epsilon": 0.2,
+    "gamma": 1.0,
+    "lambda": 0.95,
+    "value_coef": 0.5,
+    "entropy_coef": 0.01,
+    "seed": 7,
+    "eval_every": 10,
+    "threads": 1,
+    "split_sizes": {
+      "train": 126,
+      "validation": 27,
+      "test": 27
+    }
+  },
+  "selection": {
+    "best_iteration": 0,
+    "validation_oracle_reward": 0.08333333333333333
+  },
+  "sft_test": {
+    "greedy": {
+      "examples": 27,
+      "mean_oracle_reward": 0.05555555555555555,
+      "strict_exact_match": 0.0,
+      "eos_rate": 1.0,
+      "mean_length": 4.296296296296297,
+      "by_task": {
+        "addition": {
+          "examples": 9,
+          "exact_match": 0.0
+        },
+        "reverse": {
+          "examples": 9,
+          "exact_match": 0.0
+        },
+        "uppercase": {
+          "examples": 9,
+          "exact_match": 0.0
+        }
+      }
+    },
+    "sampled": {
+      "examples": 27,
+      "mean_oracle_reward": 0.06084656084656084,
+      "strict_exact_match": 0.0,
+      "eos_rate": 1.0,
+      "mean_length": 4.481481481481482,
+      "by_task": {
+        "addition": {
+          "examples": 9,
+          "exact_match": 0.0
+        },
+        "reverse": {
+          "examples": 9,
+          "exact_match": 0.0
+        },
+        "uppercase": {
+          "examples": 9,
+          "exact_match": 0.0
+        }
+      }
+    },
+    "instruction": {
+      "response_token_nll": 2.715879201889038,
+      "exact_match": 0.0,
+      "examples": 27,
+      "by_task": {
+        "reverse": {
+          "correct": 0,
+          "total": 9
+        },
+        "uppercase": {
+          "correct": 0,
+          "total": 9
+        },
+        "addition": {
+          "correct": 0,
+          "total": 9
+        }
+      }
+    }
+  },
+  "ppo_test": {
+    "greedy": {
+      "examples": 27,
+      "mean_oracle_reward": 0.05555555555555555,
+      "strict_exact_match": 0.0,
+      "eos_rate": 1.0,
+      "mean_length": 4.296296296296297,
+      "by_task": {
+        "addition": {
+          "examples": 9,
+          "exact_match": 0.0
+        },
+        "reverse": {
+          "examples": 9,
+          "exact_match": 0.0
+        },
+        "uppercase": {
+          "examples": 9,
+          "exact_match": 0.0
+        }
+      }
+    },
+    "sampled": {
+      "examples": 27,
+      "mean_oracle_reward": 0.06084656084656084,
+      "strict_exact_match": 0.0,
+      "eos_rate": 1.0,
+      "mean_length": 4.481481481481482,
+      "by_task": {
+        "addition": {
+          "examples": 9,
+          "exact_match": 0.0
+        },
+        "reverse": {
+          "examples": 9,
+          "exact_match": 0.0
+        },
+        "uppercase": {
+          "examples": 9,
+          "exact_match": 0.0
+        }
+      }
+    },
+    "instruction": {
+      "response_token_nll": 2.715879201889038,
+      "exact_match": 0.0,
+      "examples": 27,
+      "by_task": {
+        "reverse": {
+          "correct": 0,
+          "total": 9
+        },
+        "uppercase": {
+          "correct": 0,
+          "total": 9
+        },
+        "addition": {
+          "correct": 0,
+          "total": 9
+        }
+      }
+    }
+  },
+  "validation_curve": [
+    {
+      "iteration": 0,
+      "examples": 27,
+      "mean_oracle_reward": 0.08333333333333333,
+      "strict_exact_match": 0.0,
+      "eos_rate": 1.0,
+      "mean_length": 4.333333333333333,
+      "by_task": {
+        "addition": {
+          "examples": 9,
+          "exact_match": 0.0
+        },
+        "reverse": {
+          "examples": 9,
+          "exact_match": 0.0
+        },
+        "uppercase": {
+          "examples": 9,
+          "exact_match": 0.0
+        }
+      }
+    },
+    {
+      "iteration": 10,
+      "examples": 27,
+      "mean_oracle_reward": 0.07407407407407407,
+      "strict_exact_match": 0.0,
+      "eos_rate": 1.0,
+      "mean_length": 4.333333333333333,
+      "by_task": {
+        "addition": {
+          "examples": 9,
+          "exact_match": 0.0
+        },
+        "reverse": {
+          "examples": 9,
+          "exact_match": 0.0
+        },
+        "uppercase": {
+          "examples": 9,
+          "exact_match": 0.0
+        }
+      }
+    },
+    {
+      "iteration": 20,
+      "examples": 27,
+      "mean_oracle_reward": 0.08333333333333333,
+      "strict_exact_match": 0.0,
+      "eos_rate": 1.0,
+      "mean_length": 4.333333333333333,
+      "by_task": {
+        "addition": {
+          "examples": 9,
+          "exact_match": 0.0
+        },
+        "reverse": {
+          "examples": 9,
+          "exact_match": 0.0
+        },
+        "uppercase": {
+          "examples": 9,
+          "exact_match": 0.0
+        }
+      }
+    },
+    {
+      "iteration": 30,
+      "examples": 27,
+      "mean_oracle_reward": 0.07407407407407407,
+      "strict_exact_match": 0.0,
+      "eos_rate": 1.0,
+      "mean_length": 4.333333333333333,
+      "by_task": {
+        "addition": {
+          "examples": 9,
+          "exact_match": 0.0
+        },
+        "reverse": {
+          "examples": 9,
+          "exact_match": 0.0
+        },
+        "uppercase": {
+          "examples": 9,
+          "exact_match": 0.0
+        }
+      }
+    },
+    {
+      "iteration": 40,
+      "examples": 27,
+      "mean_oracle_reward": 0.037037037037037035,
+      "strict_exact_match": 0.0,
+      "eos_rate": 1.0,
+      "mean_length": 4.185185185185185,
+      "by_task": {
+        "addition": {
+          "examples": 9,
+          "exact_match": 0.0
+        },
+        "reverse": {
+          "examples": 9,
+          "exact_match": 0.0
+        },
+        "uppercase": {
+          "examples": 9,
+          "exact_match": 0.0
+        }
+      }
+    },
+    {
+      "iteration": 50,
+      "examples": 27,
+      "mean_oracle_reward": 0.05555555555555555,
+      "strict_exact_match": 0.0,
+      "eos_rate": 1.0,
+      "mean_length": 4.333333333333333,
+      "by_task": {
+        "addition": {
+          "examples": 9,
+          "exact_match": 0.0
+        },
+        "reverse": {
+          "examples": 9,
+          "exact_match": 0.0
+        },
+        "uppercase": {
+          "examples": 9,
+          "exact_match": 0.0
+        }
+      }
+    },
+    {
+      "iteration": 60,
+      "examples": 27,
+      "mean_oracle_reward": 0.07407407407407407,
+      "strict_exact_match": 0.0,
+      "eos_rate": 1.0,
+      "mean_length": 4.333333333333333,
+      "by_task": {
+        "addition": {
+          "examples": 9,
+          "exact_match": 0.0
+        },
+        "reverse": {
+          "examples": 9,
+          "exact_match": 0.0
+        },
+        "uppercase": {
+          "examples": 9,
+          "exact_match": 0.0
+        }
+      }
+    }
+  ],
+  "training_history": [
+    {
+      "iteration": 1,
+      "mean_terminal_reward": 0.125,
+      "mean_oracle_reward": 0.125,
+      "strict_exact_match": 0.0,
+      "sampled_kl_per_token": 0.0,
+      "actions": 71,
+      "mean_length": 4.4375,
+      "policy_loss": -0.04137501120567322,
+      "value_loss": 0.04485926404595375,
+      "entropy": 2.308682680130005,
+      "approx_update_kl": 0.01023477129638195,
+      "clip_fraction": 0.028169013559818268
+    },
+    {
+      "iteration": 2,
+      "mean_terminal_reward": 0.046875,
+      "mean_oracle_reward": 0.046875,
+      "strict_exact_match": 0.0,
+      "sampled_kl_per_token": 0.01623375341296196,
+      "actions": 71,
+      "mean_length": 4.4375,
+      "policy_loss": -0.016765795648097992,
+      "value_loss": 0.012119689024984837,
+      "entropy": 2.394479274749756,
+      "approx_update_kl": 0.0011693823616951704,
+      "clip_fraction": 0.0
+    },
+    {
+      "iteration": 3,
+      "mean_terminal_reward": 0.078125,
+      "mean_oracle_reward": 0.078125,
+      "strict_exact_match": 0.0,
+      "sampled_kl_per_token": 0.002055841265246272,
+      "actions": 71,
+      "mean_length": 4.4375,
+      "policy_loss": -0.01859245076775551,
+      "value_loss": 0.01735527254641056,
+      "entropy": 2.3780593872070312,
+      "approx_update_kl": 0.002376387594267726,
+      "clip_fraction": 0.014084506779909134
+    },
+    {
+      "iteration": 4,
+      "mean_terminal_reward": 0.09375,
+      "mean_oracle_reward": 0.09375,
+      "strict_exact_match": 0.0,
+      "sampled_kl_per_token": -0.0066011627204716206,
+      "actions": 67,
+      "mean_length": 4.1875,
+      "policy_loss": -0.021322213113307953,
+      "value_loss": 0.027339570224285126,
+      "entropy": 2.2986648082733154,
+      "approx_update_kl": 0.00351319438777864,
+      "clip_fraction": 0.05970149114727974
+    },
+    {
+      "iteration": 5,
+      "mean_terminal_reward": 0.0729166716337204,
+      "mean_oracle_reward": 0.07291666666666666,
+      "strict_exact_match": 0.0,
+      "sampled_kl_per_token": -0.018970314413309097,
+      "actions": 68,
+      "mean_length": 4.25,
+      "policy_loss": -0.02126121148467064,
+      "value_loss": 0.018435603007674217,
+      "entropy": 2.41094970703125,
+      "approx_update_kl": 0.004213694483041763,
+      "clip_fraction": 0.05882352963089943
+    },
+    {
+      "iteration": 6,
+      "mean_terminal_reward": 0.1354166567325592,
+      "mean_oracle_reward": 0.13541666666666666,
+      "strict_exact_match": 0.0625,
+      "sampled_kl_per_token": 0.13090160489082336,
+      "actions": 72,
+      "mean_length": 4.5,
+      "policy_loss": -0.013016200624406338,
+      "value_loss": 0.043087102472782135,
+      "entropy": 2.3617441654205322,
+      "approx_update_kl": 0.0038697661366313696,
+      "clip_fraction": 0.0694444477558136
+    },
+    {
+      "iteration": 7,
+      "mean_terminal_reward": 0.0885416641831398,
+      "mean_oracle_reward": 0.08854166666666666,
+      "strict_exact_match": 0.0,
+      "sampled_kl_per_token": 0.033433087170124054,
+      "actions": 64,
+      "mean_length": 4.0,
+      "policy_loss": -0.007871011272072792,
+      "value_loss": 0.02553006075322628,
+      "entropy": 2.2815160751342773,
+      "approx_update_kl": 0.0011827998096123338,
+      "clip_fraction": 0.0
+    },
+    {
+      "iteration": 8,
+      "mean_terminal_reward": 0.015625,
+      "mean_oracle_reward": 0.015625,
+      "strict_exact_match": 0.0,
+      "sampled_kl_per_token": -0.015839360654354095,
+      "actions": 66,
+      "mean_length": 4.125,
+      "policy_loss": -0.012213056907057762,
+      "value_loss": 0.0066663362085819244,
+      "entropy": 2.3077168464660645,
+      "approx_update_kl": 0.0010400222381576896,
+      "clip_fraction": 0.01515151560306549
+    },
+    {
+      "iteration": 9,
+      "mean_terminal_reward": 0.1183035671710968,
+      "mean_oracle_reward": 0.11830357142857142,
+      "strict_exact_match": 0.0625,
+      "sampled_kl_per_token": -0.0011593521339818835,
+      "actions": 72,
+      "mean_length": 4.5,
+      "policy_loss": -0.01058473065495491,
+      "value_loss": 0.05062960088253021,
+      "entropy": 2.282580852508545,
+      "approx_update_kl": 0.002271833596751094,
+      "clip_fraction": 0.02777777798473835
+    },
+    {
+      "iteration": 10,
+      "mean_terminal_reward": 0.21875,
+      "mean_oracle_reward": 0.21875,
+      "strict_exact_match": 0.0625,
+      "sampled_kl_per_token": 0.003377297194674611,
+      "actions": 65,
+      "mean_length": 4.0625,
+      "policy_loss": -0.009775311686098576,
+      "value_loss": 0.056480828672647476,
+      "entropy": 2.3403522968292236,
+      "approx_update_kl": 0.0020172586664557457,
+      "clip_fraction": 0.03076923079788685
+    },
+    {
+      "iteration": 11,
+      "mean_terminal_reward": 0.125,
+      "mean_oracle_reward": 0.125,
+      "strict_exact_match": 0.0,
+      "sampled_kl_per_token": 0.01348776463419199,
+      "actions": 74,
+      "mean_length": 4.625,
+      "policy_loss": -0.015522734262049198,
+      "value_loss": 0.031501542776823044,
+      "entropy": 2.4190590381622314,
+      "approx_update_kl": 0.0015612132847309113,
+      "clip_fraction": 0.013513513840734959
+    },
+    {
+      "iteration": 12,
+      "mean_terminal_reward": 0.0625,
+      "mean_oracle_reward": 0.0625,
+      "strict_exact_match": 0.0,
+      "sampled_kl_per_token": 0.03582218661904335,
+      "actions": 59,
+      "mean_length": 3.6875,
+      "policy_loss": -0.008626190014183521,
+      "value_loss": 0.019045962020754814,
+      "entropy": 2.1841540336608887,
+      "approx_update_kl": 0.00028342133737169206,
+      "clip_fraction": 0.0
+    },
+    {
+      "iteration": 13,
+      "mean_terminal_reward": 0.03125,
+      "mean_oracle_reward": 0.03125,
+      "strict_exact_match": 0.0,
+      "sampled_kl_per_token": 0.05035562068223953,
+      "actions": 73,
+      "mean_length": 4.5625,
+      "policy_loss": -0.007288504857569933,
+      "value_loss": 0.014112292788922787,
+      "entropy": 2.4294543266296387,
+      "approx_update_kl": 0.0023040762171149254,
+      "clip_fraction": 0.027397260069847107
+    },
+    {
+      "iteration": 14,
+      "mean_terminal_reward": 0.015625,
+      "mean_oracle_reward": 0.015625,
+      "strict_exact_match": 0.0,
+      "sampled_kl_per_token": 0.02929599955677986,
+      "actions": 67,
+      "mean_length": 4.1875,
+      "policy_loss": -0.010545705445110798,
+      "value_loss": 0.009897558018565178,
+      "entropy": 2.331709623336792,
+      "approx_update_kl": 0.0029338798485696316,
+      "clip_fraction": 0.014925372786819935
+    },
+    {
+      "iteration": 15,
+      "mean_terminal_reward": 0.078125,
+      "mean_oracle_reward": 0.078125,
+      "strict_exact_match": 0.0,
+      "sampled_kl_per_token": 0.053479909896850586,
+      "actions": 68,
+      "mean_length": 4.25,
+      "policy_loss": -0.01100452896207571,
+      "value_loss": 0.017158886417746544,
+      "entropy": 2.5212900638580322,
+      "approx_update_kl": 0.0018994557904079556,
+      "clip_fraction": 0.029411764815449715
+    },
+    {
+      "iteration": 16,
+      "mean_terminal_reward": 0.078125,
+      "mean_oracle_reward": 0.078125,
+      "strict_exact_match": 0.0,
+      "sampled_kl_per_token": 0.03579762578010559,
+      "actions": 68,
+      "mean_length": 4.25,
+      "policy_loss": -0.009805772453546524,
+      "value_loss": 0.01477842777967453,
+      "entropy": 2.3386287689208984,
+      "approx_update_kl": 0.00035248612402938306,
+      "clip_fraction": 0.0
+    },
+    {
+      "iteration": 17,
+      "mean_terminal_reward": 0.0625,
+      "mean_oracle_reward": 0.0625,
+      "strict_exact_match": 0.0,
+      "sampled_kl_per_token": 0.0156173724681139,
+      "actions": 66,
+      "mean_length": 4.125,
+      "policy_loss": -0.008136232383549213,
+      "value_loss": 0.015019484795629978,
+      "entropy": 2.3242483139038086,
+      "approx_update_kl": 0.0004471618449315429,
+      "clip_fraction": 0.0
+    },
+    {
+      "iteration": 18,
+      "mean_terminal_reward": 0.078125,
+      "mean_oracle_reward": 0.078125,
+      "strict_exact_match": 0.0,
+      "sampled_kl_per_token": 0.024579323828220367,
+      "actions": 70,
+      "mean_length": 4.375,
+      "policy_loss": -0.02227197401225567,
+      "value_loss": 0.02302500233054161,
+      "entropy": 2.4350228309631348,
+      "approx_update_kl": 0.0012272868771106005,
+      "clip_fraction": 0.0
+    },
+    {
+      "iteration": 19,
+      "mean_terminal_reward": 0.078125,
+      "mean_oracle_reward": 0.078125,
+      "strict_exact_match": 0.0,
+      "sampled_kl_per_token": 0.036848146468400955,
+      "actions": 68,
+      "mean_length": 4.25,
+      "policy_loss": -0.012184050865471363,
+      "value_loss": 0.017771415412425995,
+      "entropy": 2.3412930965423584,
+      "approx_update_kl": 0.0025570690631866455,
+      "clip_fraction": 0.07352941483259201
+    },
+    {
+      "iteration": 20,
+      "mean_terminal_reward": 0.046875,
+      "mean_oracle_reward": 0.046875,
+      "strict_exact_match": 0.0,
+      "sampled_kl_per_token": 0.022363588213920593,
+      "actions": 65,
+      "mean_length": 4.0625,
+      "policy_loss": -0.010186675004661083,
+      "value_loss": 0.013945159502327442,
+      "entropy": 2.288769245147705,
+      "approx_update_kl": 0.004847635515034199,
+      "clip_fraction": 0.03076923079788685
+    },
+    {
+      "iteration": 21,
+      "mean_terminal_reward": 0.0078125,
+      "mean_oracle_reward": 0.0078125,
+      "strict_exact_match": 0.0,
+      "sampled_kl_per_token": 0.22205400466918945,
+      "actions": 79,
+      "mean_length": 4.9375,
+      "policy_loss": -0.02131332829594612,
+      "value_loss": 0.016067110002040863,
+      "entropy": 2.4406955242156982,
+      "approx_update_kl": 0.005524068605154753,
+      "clip_fraction": 0.025316456332802773
+    },
+    {
+      "iteration": 22,
+      "mean_terminal_reward": 0.02812499925494194,
+      "mean_oracle_reward": 0.028124999999999997,
+      "strict_exact_match": 0.0,
+      "sampled_kl_per_token": 0.09147796779870987,
+      "actions": 68,
+      "mean_length": 4.25,
+      "policy_loss": -0.014716106466948986,
+      "value_loss": 0.00856217835098505,
+      "entropy": 2.1692469120025635,
+      "approx_update_kl": 0.0009256201446987689,
+      "clip_fraction": 0.014705882407724857
+    },
+    {
+      "iteration": 23,
+      "mean_terminal_reward": 0.1770833283662796,
+      "mean_oracle_reward": 0.17708333333333334,
+      "strict_exact_match": 0.0625,
+      "sampled_kl_per_token": 0.07716856151819229,
+      "actions": 68,
+      "mean_length": 4.25,
+      "policy_loss": -0.009755512699484825,
+      "value_loss": 0.0580587163567543,
+      "entropy": 2.2538719177246094,
+      "approx_update_kl": 0.001505187712609768,
+      "clip_fraction": 0.014705882407724857
+    },
+    {
+      "iteration": 24,
+      "mean_terminal_reward": 0.0625,
+      "mean_oracle_reward": 0.0625,
+      "strict_exact_match": 0.0,
+      "sampled_kl_per_token": 0.020207630470395088,
+      "actions": 72,
+      "mean_length": 4.5,
+      "policy_loss": -0.007114496547728777,
+      "value_loss": 0.013298683799803257,
+      "entropy": 2.4213075637817383,
+      "approx_update_kl": 0.0010100449435412884,
+      "clip_fraction": 0.013888888992369175
+    },
+    {
+      "iteration": 25,
+      "mean_terminal_reward": 0.0625,
+      "mean_oracle_reward": 0.0625,
+      "strict_exact_match": 0.0,
+      "sampled_kl_per_token": -0.005550653673708439,
+      "actions": 64,
+      "mean_length": 4.0,
+      "policy_loss": -0.0185023732483387,
+      "value_loss": 0.015925409272313118,
+      "entropy": 2.4124534130096436,
+      "approx_update_kl": 0.0010262096766382456,
+      "clip_fraction": 0.0
+    },
+    {
+      "iteration": 26,
+      "mean_terminal_reward": 0.09375,
+      "mean_oracle_reward": 0.09375,
+      "strict_exact_match": 0.0,
+      "sampled_kl_per_token": -0.019947804510593414,
+      "actions": 70,
+      "mean_length": 4.375,
+      "policy_loss": -0.015286047011613846,
+      "value_loss": 0.028602661564946175,
+      "entropy": 2.3894944190979004,
+      "approx_update_kl": 0.0012546582147479057,
+      "clip_fraction": 0.014285714365541935
+    },
+    {
+      "iteration": 27,
+      "mean_terminal_reward": 0.125,
+      "mean_oracle_reward": 0.125,
+      "strict_exact_match": 0.0625,
+      "sampled_kl_per_token": 0.048570409417152405,
+      "actions": 65,
+      "mean_length": 4.0625,
+      "policy_loss": -0.012282908894121647,
+      "value_loss": 0.039701685309410095,
+      "entropy": 2.2802515029907227,
+      "approx_update_kl": 0.00528818741440773,
+      "clip_fraction": 0.015384615398943424
+    },
+    {
+      "iteration": 28,
+      "mean_terminal_reward": 0.046875,
+      "mean_oracle_reward": 0.046875,
+      "strict_exact_match": 0.0,
+      "sampled_kl_per_token": 0.12657061219215393,
+      "actions": 69,
+      "mean_length": 4.3125,
+      "policy_loss": -0.01460393238812685,
+      "value_loss": 0.015003234148025513,
+      "entropy": 2.32045841217041,
+      "approx_update_kl": 0.007377587258815765,
+      "clip_fraction": 0.05797101557254791
+    },
+    {
+      "iteration": 29,
+      "mean_terminal_reward": 0.078125,
+      "mean_oracle_reward": 0.078125,
+      "strict_exact_match": 0.0,
+      "sampled_kl_per_token": 0.006018210202455521,
+      "actions": 68,
+      "mean_length": 4.25,
+      "policy_loss": -0.016323072835803032,
+      "value_loss": 0.013363175094127655,
+      "entropy": 2.4935059547424316,
+      "approx_update_kl": 0.0006780321709811687,
+      "clip_fraction": 0.0
+    },
+    {
+      "iteration": 30,
+      "mean_terminal_reward": 0.0677083358168602,
+      "mean_oracle_reward": 0.06770833333333334,
+      "strict_exact_match": 0.0,
+      "sampled_kl_per_token": 0.04377336800098419,
+      "actions": 72,
+      "mean_length": 4.5,
+      "policy_loss": -0.019355198368430138,
+      "value_loss": 0.012472923845052719,
+      "entropy": 2.33615779876709,
+      "approx_update_kl": 0.0015100339660421014,
+      "clip_fraction": 0.02777777798473835
+    },
+    {
+      "iteration": 31,
+      "mean_terminal_reward": 0.109375,
+      "mean_oracle_reward": 0.109375,
+      "strict_exact_match": 0.0625,
+      "sampled_kl_per_token": 0.02188388630747795,
+      "actions": 74,
+      "mean_length": 4.625,
+      "policy_loss": -0.0029617708642035723,
+      "value_loss": 0.03733610734343529,
+      "entropy": 2.4259374141693115,
+      "approx_update_kl": 0.000194276450201869,
+      "clip_fraction": 0.0
+    },
+    {
+      "iteration": 32,
+      "mean_terminal_reward": 0.109375,
+      "mean_oracle_reward": 0.109375,
+      "strict_exact_match": 0.0,
+      "sampled_kl_per_token": 0.05166187137365341,
+      "actions": 69,
+      "mean_length": 4.3125,
+      "policy_loss": -0.007196780759841204,
+      "value_loss": 0.020387886092066765,
+      "entropy": 2.3229503631591797,
+      "approx_update_kl": 0.0003313362831249833,
+      "clip_fraction": 0.0
+    },
+    {
+      "iteration": 33,
+      "mean_terminal_reward": 0.015625,
+      "mean_oracle_reward": 0.015625,
+      "strict_exact_match": 0.0,
+      "sampled_kl_per_token": 0.05781304091215134,
+      "actions": 67,
+      "mean_length": 4.1875,
+      "policy_loss": -0.004827477969229221,
+      "value_loss": 0.0088815214112401,
+      "entropy": 2.2957921028137207,
+      "approx_update_kl": 0.0005076220259070396,
+      "clip_fraction": 0.0
+    },
+    {
+      "iteration": 34,
+      "mean_terminal_reward": 0.09375,
+      "mean_oracle_reward": 0.09375,
+      "strict_exact_match": 0.0,
+      "sampled_kl_per_token": 0.06312796473503113,
+      "actions": 64,
+      "mean_length": 4.0,
+      "policy_loss": -0.0073903389275074005,
+      "value_loss": 0.023685159161686897,
+      "entropy": 2.2696502208709717,
+      "approx_update_kl": 0.0002541636931709945,
+      "clip_fraction": 0.0
+    },
+    {
+      "iteration": 35,
+      "mean_terminal_reward": 0.0833333358168602,
+      "mean_oracle_reward": 0.08333333333333334,
+      "strict_exact_match": 0.0,
+      "sampled_kl_per_token": 0.028054580092430115,
+      "actions": 71,
+      "mean_length": 4.4375,
+      "policy_loss": -0.013109025545418262,
+      "value_loss": 0.016885878518223763,
+      "entropy": 2.426011085510254,
+      "approx_update_kl": 0.0017660650191828609,
+      "clip_fraction": 0.014084506779909134
+    },
+    {
+      "iteration": 36,
+      "mean_terminal_reward": 0.046875,
+      "mean_oracle_reward": 0.046875,
+      "strict_exact_match": 0.0,
+      "sampled_kl_per_token": 0.09117011725902557,
+      "actions": 65,
+      "mean_length": 4.0625,
+      "policy_loss": -0.016622353345155716,
+      "value_loss": 0.0126313092187047,
+      "entropy": 2.311701774597168,
+      "approx_update_kl": 0.021249564364552498,
+      "clip_fraction": 0.03076923079788685
+    },
+    {
+      "iteration": 37,
+      "mean_terminal_reward": 0.0625,
+      "mean_oracle_reward": 0.0625,
+      "strict_exact_match": 0.0625,
+      "sampled_kl_per_token": 0.04393170028924942,
+      "actions": 62,
+      "mean_length": 3.875,
+      "policy_loss": -0.0031343968585133553,
+      "value_loss": 0.03003537282347679,
+      "entropy": 2.3424243927001953,
+      "approx_update_kl": 0.0007349444204010069,
+      "clip_fraction": 0.0
+    },
+    {
+      "iteration": 38,
+      "mean_terminal_reward": 0.03125,
+      "mean_oracle_reward": 0.03125,
+      "strict_exact_match": 0.0,
+      "sampled_kl_per_token": 0.11012329906225204,
+      "actions": 71,
+      "mean_length": 4.4375,
+      "policy_loss": -0.02657952532172203,
+      "value_loss": 0.013442955911159515,
+      "entropy": 2.3881516456604004,
+      "approx_update_kl": 0.003712011966854334,
+      "clip_fraction": 0.0845070406794548
+    },
+    {
+      "iteration": 39,
+      "mean_terminal_reward": 0.015625,
+      "mean_oracle_reward": 0.015625,
+      "strict_exact_match": 0.0,
+      "sampled_kl_per_token": 0.2322930097579956,
+      "actions": 62,
+      "mean_length": 3.875,
+      "policy_loss": -0.001013405853882432,
+      "value_loss": 0.012457042001187801,
+      "entropy": 2.4358553886413574,
+      "approx_update_kl": 0.00041890336433425546,
+      "clip_fraction": 0.0
+    },
+    {
+      "iteration": 40,
+      "mean_terminal_reward": 0.015625,
+      "mean_oracle_reward": 0.015625,
+      "strict_exact_match": 0.0,
+      "sampled_kl_per_token": 0.11836296319961548,
+      "actions": 69,
+      "mean_length": 4.3125,
+      "policy_loss": -0.012300560250878334,
+      "value_loss": 0.005825767759233713,
+      "entropy": 2.5431878566741943,
+      "approx_update_kl": 0.002984824823215604,
+      "clip_fraction": 0.043478261679410934
+    },
+    {
+      "iteration": 41,
+      "mean_terminal_reward": 0.02083333395421505,
+      "mean_oracle_reward": 0.020833333333333336,
+      "strict_exact_match": 0.0,
+      "sampled_kl_per_token": 0.15738099813461304,
+      "actions": 62,
+      "mean_length": 3.875,
+      "policy_loss": -0.01836549863219261,
+      "value_loss": 0.005296594463288784,
+      "entropy": 2.4888455867767334,
+      "approx_update_kl": 0.006913266610354185,
+      "clip_fraction": 0.04838709533214569
+    },
+    {
+      "iteration": 42,
+      "mean_terminal_reward": 0.09375,
+      "mean_oracle_reward": 0.09375,
+      "strict_exact_match": 0.0,
+      "sampled_kl_per_token": 0.1947476863861084,
+      "actions": 81,
+      "mean_length": 5.0625,
+      "policy_loss": -0.0167643204331398,
+      "value_loss": 0.028773890808224678,
+      "entropy": 2.53837251663208,
+      "approx_update_kl": 0.0007294709794223309,
+      "clip_fraction": 0.0
+    },
+    {
+      "iteration": 43,
+      "mean_terminal_reward": 0.078125,
+      "mean_oracle_reward": 0.078125,
+      "strict_exact_match": 0.0,
+      "sampled_kl_per_token": 0.08718175441026688,
+      "actions": 65,
+      "mean_length": 4.0625,
+      "policy_loss": -0.009709147736430168,
+      "value_loss": 0.022573402151465416,
+      "entropy": 2.3253633975982666,
+      "approx_update_kl": 0.0029829866252839565,
+      "clip_fraction": 0.03076923079788685
+    },
+    {
+      "iteration": 44,
+      "mean_terminal_reward": 0.06874999403953552,
+      "mean_oracle_reward": 0.06875,
+      "strict_exact_match": 0.0,
+      "sampled_kl_per_token": 0.09475195407867432,
+      "actions": 66,
+      "mean_length": 4.125,
+      "policy_loss": -0.02113395370543003,
+      "value_loss": 0.0152291189879179,
+      "entropy": 2.2043938636779785,
+      "approx_update_kl": 0.0033330637961626053,
+      "clip_fraction": 0.03030303120613098
+    },
+    {
+      "iteration": 45,
+      "mean_terminal_reward": 0.0625,
+      "mean_oracle_reward": 0.0625,
+      "strict_exact_match": 0.0,
+      "sampled_kl_per_token": 0.0392332524061203,
+      "actions": 73,
+      "mean_length": 4.5625,
+      "policy_loss": -0.01675431989133358,
+      "value_loss": 0.01605759561061859,
+      "entropy": 2.360501766204834,
+      "approx_update_kl": 0.006109751760959625,
+      "clip_fraction": 0.04109589010477066
+    },
+    {
+      "iteration": 46,
+      "mean_terminal_reward": 0.0677083358168602,
+      "mean_oracle_reward": 0.06770833333333334,
+      "strict_exact_match": 0.0,
+      "sampled_kl_per_token": -0.03627504035830498,
+      "actions": 71,
+      "mean_length": 4.4375,
+      "policy_loss": -0.020466847345232964,
+      "value_loss": 0.01599641889333725,
+      "entropy": 2.3900842666625977,
+      "approx_update_kl": 0.003492496907711029,
+      "clip_fraction": 0.014084506779909134
+    },
+    {
+      "iteration": 47,
+      "mean_terminal_reward": 0.03125,
+      "mean_oracle_reward": 0.03125,
+      "strict_exact_match": 0.0,
+      "sampled_kl_per_token": 0.03947148099541664,
+      "actions": 74,
+      "mean_length": 4.625,
+      "policy_loss": -0.012522079981863499,
+      "value_loss": 0.007456601597368717,
+      "entropy": 2.491454601287842,
+      "approx_update_kl": 0.0004952831659466028,
+      "clip_fraction": 0.0
+    },
+    {
+      "iteration": 48,
+      "mean_terminal_reward": 0.0625,
+      "mean_oracle_reward": 0.0625,
+      "strict_exact_match": 0.0,
+      "sampled_kl_per_token": -0.0005397035274654627,
+      "actions": 72,
+      "mean_length": 4.5,
+      "policy_loss": -0.017581475898623466,
+      "value_loss": 0.013746671378612518,
+      "entropy": 2.3860299587249756,
+      "approx_update_kl": 0.001899197231978178,
+      "clip_fraction": 0.013888888992369175
+    },
+    {
+      "iteration": 49,
+      "mean_terminal_reward": 0.16015625,
+      "mean_oracle_reward": 0.16015625,
+      "strict_exact_match": 0.0,
+      "sampled_kl_per_token": 0.07014431059360504,
+      "actions": 67,
+      "mean_length": 4.1875,
+      "policy_loss": -0.011205395683646202,
+      "value_loss": 0.05469023063778877,
+      "entropy": 2.26595139503479,
+      "approx_update_kl": 0.0008990804199129343,
+      "clip_fraction": 0.014925372786819935
+    },
+    {
+      "iteration": 50,
+      "mean_terminal_reward": 0.09375,
+      "mean_oracle_reward": 0.09375,
+      "strict_exact_match": 0.0,
+      "sampled_kl_per_token": 0.07640273869037628,
+      "actions": 57,
+      "mean_length": 3.5625,
+      "policy_loss": -0.008002432063221931,
+      "value_loss": 0.02845119871199131,
+      "entropy": 2.095247507095337,
+      "approx_update_kl": 0.0018245929386466742,
+      "clip_fraction": 0.017543859779834747
+    },
+    {
+      "iteration": 51,
+      "mean_terminal_reward": 0.09375,
+      "mean_oracle_reward": 0.09375,
+      "strict_exact_match": 0.0,
+      "sampled_kl_per_token": -0.008505242876708508,
+      "actions": 69,
+      "mean_length": 4.3125,
+      "policy_loss": -0.013980851508677006,
+      "value_loss": 0.017602693289518356,
+      "entropy": 2.3629419803619385,
+      "approx_update_kl": 0.0005110515630804002,
+      "clip_fraction": 0.0
+    },
+    {
+      "iteration": 52,
+      "mean_terminal_reward": 0.0625,
+      "mean_oracle_reward": 0.0625,
+      "strict_exact_match": 0.0,
+      "sampled_kl_per_token": 0.017384551465511322,
+      "actions": 64,
+      "mean_length": 4.0,
+      "policy_loss": -0.010589582845568657,
+      "value_loss": 0.01607055775821209,
+      "entropy": 2.2872226238250732,
+      "approx_update_kl": 0.00046495700371451676,
+      "clip_fraction": 0.0
+    },
+    {
+      "iteration": 53,
+      "mean_terminal_reward": 0.09375,
+      "mean_oracle_reward": 0.09375,
+      "strict_exact_match": 0.0,
+      "sampled_kl_per_token": 0.030696427449584007,
+      "actions": 75,
+      "mean_length": 4.6875,
+      "policy_loss": -0.009563703089952469,
+      "value_loss": 0.02217479795217514,
+      "entropy": 2.4026808738708496,
+      "approx_update_kl": 0.0022013280540704727,
+      "clip_fraction": 0.03999999910593033
+    },
+    {
+      "iteration": 54,
+      "mean_terminal_reward": 0.02083333395421505,
+      "mean_oracle_reward": 0.020833333333333336,
+      "strict_exact_match": 0.0,
+      "sampled_kl_per_token": 0.0002379038924118504,
+      "actions": 63,
+      "mean_length": 3.9375,
+      "policy_loss": -0.011609732173383236,
+      "value_loss": 0.010940544307231903,
+      "entropy": 2.1419782638549805,
+      "approx_update_kl": 0.00040763834840618074,
+      "clip_fraction": 0.0
+    },
+    {
+      "iteration": 55,
+      "mean_terminal_reward": 0.0,
+      "mean_oracle_reward": 0.0,
+      "strict_exact_match": 0.0,
+      "sampled_kl_per_token": -0.005009906366467476,
+      "actions": 72,
+      "mean_length": 4.5,
+      "policy_loss": -0.015238132327795029,
+      "value_loss": 0.005859272554516792,
+      "entropy": 2.3890938758850098,
+      "approx_update_kl": 0.0007758006686344743,
+      "clip_fraction": 0.013888888992369175
+    },
+    {
+      "iteration": 56,
+      "mean_terminal_reward": 0.09375,
+      "mean_oracle_reward": 0.09375,
+      "strict_exact_match": 0.0,
+      "sampled_kl_per_token": 0.06342948973178864,
+      "actions": 68,
+      "mean_length": 4.25,
+      "policy_loss": -0.006764850113540888,
+      "value_loss": 0.022876832634210587,
+      "entropy": 2.290694236755371,
+      "approx_update_kl": 0.0018619450274854898,
+      "clip_fraction": 0.014705882407724857
+    },
+    {
+      "iteration": 57,
+      "mean_terminal_reward": 0.078125,
+      "mean_oracle_reward": 0.078125,
+      "strict_exact_match": 0.0,
+      "sampled_kl_per_token": 0.043705180287361145,
+      "actions": 73,
+      "mean_length": 4.5625,
+      "policy_loss": -0.01172770094126463,
+      "value_loss": 0.01590825244784355,
+      "entropy": 2.427243232727051,
+      "approx_update_kl": 0.0017733139684423804,
+      "clip_fraction": 0.027397260069847107
+    },
+    {
+      "iteration": 58,
+      "mean_terminal_reward": 0.109375,
+      "mean_oracle_reward": 0.109375,
+      "strict_exact_match": 0.0,
+      "sampled_kl_per_token": -0.037800583988428116,
+      "actions": 70,
+      "mean_length": 4.375,
+      "policy_loss": -0.0123000992462039,
+      "value_loss": 0.027663683518767357,
+      "entropy": 2.3760058879852295,
+      "approx_update_kl": 0.0004179172101430595,
+      "clip_fraction": 0.0
+    },
+    {
+      "iteration": 59,
+      "mean_terminal_reward": 0.078125,
+      "mean_oracle_reward": 0.078125,
+      "strict_exact_match": 0.0,
+      "sampled_kl_per_token": -0.00013660674449056387,
+      "actions": 63,
+      "mean_length": 3.9375,
+      "policy_loss": -0.010004628449678421,
+      "value_loss": 0.019332267343997955,
+      "entropy": 2.2598507404327393,
+      "approx_update_kl": 0.0005499047692865133,
+      "clip_fraction": 0.0
+    },
+    {
+      "iteration": 60,
+      "mean_terminal_reward": 0.015625,
+      "mean_oracle_reward": 0.015625,
+      "strict_exact_match": 0.0,
+      "sampled_kl_per_token": 0.034700311720371246,
+      "actions": 69,
+      "mean_length": 4.3125,
+      "policy_loss": -0.009022057987749577,
+      "value_loss": 0.006132641341537237,
+      "entropy": 2.3448190689086914,
+      "approx_update_kl": 0.0003861080331262201,
+      "clip_fraction": 0.0
+    }
+  ],
+  "training_seconds": 3.82066472000011,
+  "rollouts_per_second": 251.2651777515752,
+  "checks": {
+    "source_unchanged": true,
+    "reference_unchanged": true,
+    "reward_unchanged": null,
+    "checkpoint_reload_exact": true,
+    "final_policy_changed": true,
+    "selected_policy_changed": false
+  }
+}

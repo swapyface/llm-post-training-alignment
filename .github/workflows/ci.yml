@@ -45,3 +45,10 @@ jobs:
         with:
           name: dpo-${{ matrix.python-version }}
           path: results/dpo.json
+      - name: PPO smoke
+        run: llm-align-ppo --sft results/sft/sft-full.pt --iterations 3 --batch 4 --epochs 2 --eval-every 1 --checkpoint results/ppo.pt --output results/ppo.json
+      - name: Upload PPO report
+        uses: actions/upload-artifact@v4
+        with:
+          name: ppo-${{ matrix.python-version }}
+          path: results/ppo.json
