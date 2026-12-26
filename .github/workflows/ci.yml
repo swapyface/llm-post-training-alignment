@@ -24,3 +24,10 @@ jobs:
         with:
           name: baseline-${{ matrix.python-version }}
           path: results/baseline.json
+      - name: Matched SFT and LoRA smoke
+        run: llm-align-sft --base results/base.pt --steps 20 --batch 4 --eval-every 10 --output results/sft.json
+      - name: Upload SFT report
+        uses: actions/upload-artifact@v4
+        with:
+          name: sft-${{ matrix.python-version }}
+          path: results/sft.json
