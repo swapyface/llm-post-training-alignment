@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "llm-post-training-alignment"
-version = "0.3.0"
+version = "0.4.0"
 description = "Small CPU reference experiments in language model post-training and alignment"
 requires-python = ">=3.11"
 dependencies = ["torch>=2.5,<3"]
@@ -13,6 +13,7 @@ dependencies = ["torch>=2.5,<3"]
 llm-align-baseline = "llm_alignment.baseline:main"
 llm-align-sft = "llm_alignment.sft:main"
 llm-align-reward = "llm_alignment.reward:main"
+llm-align-dpo = "llm_alignment.dpo:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]

@@ -1,6 +1,6 @@
 # LLM Post-Training & Alignment Framework
 
-A CPU-first experimental PyTorch framework for studying instruction tuning, preference learning and alignment. v0.3 includes a deterministic causal-decoder baseline, supervised fine-tuning (SFT), low-rank adaptation (LoRA), and pairwise preference reward modeling implemented directly in PyTorch. It is not a pretrained general-purpose LLM. Preference policy optimization and reinforcement learning are planned.
+A CPU-first experimental PyTorch framework for studying instruction tuning, preference learning and alignment. v0.4 includes a deterministic causal-decoder baseline, supervised fine-tuning (SFT), low-rank adaptation (LoRA), pairwise preference reward modeling, and Direct Preference Optimization (DPO) implemented directly in PyTorch. It is not a pretrained general-purpose LLM. Online reinforcement learning is planned.
 
 ## Run
 
@@ -11,6 +11,7 @@ python -m unittest discover -s tests -v
 llm-align-baseline --steps 60 --checkpoint checkpoints/base.pt --output results/baseline.json
 llm-align-sft --base checkpoints/base.pt --steps 200 --batch 8 --eval-every 20 --output-dir checkpoints/sft --output results/sft.json
 llm-align-reward --sft checkpoints/sft/sft-full.pt --steps 200 --batch 16 --checkpoint checkpoints/reward.pt --output results/reward.json
+llm-align-dpo --sft checkpoints/sft/sft-full.pt --steps 200 --batch 16 --checkpoint checkpoints/dpo.pt --output results/dpo.json
 ```
 
 ## Technical design
@@ -82,6 +83,31 @@ Do not interpret it as evidence of human-alignment capability or use this
 reward model as a trusted policy-quality metric. Later RL experiments need
 independent ground-truth evaluation. No hyperparameter tuning on test data.
 
+## Direct Preference Optimization (v0.4)
+
+[Objective and protocol](docs/dpo.md) · [Raw CPU report](benchmarks/dpo-cpu-reference.json)
+
+The DPO policy starts from SFT and optimizes a reference-relative margin
+without a separate reward model. The reference is frozen and its 252 training
+pair scores are cached (2,016 bytes). Validation selects step 60 of 200
+(beta 0.1, learning rate 0.0003, batch 16).
+
+| Held-out metric | SFT reference | DPO policy |
+| --- | ---: | ---: |
+| Raw policy pair ranking accuracy | 40.74% | 44.44% |
+| Implicit-reward ranking accuracy | 50.00% | 48.15% |
+| DPO loss | 0.69315 | 0.73884 |
+| Instruction response NLL | 2.71588 | 4.01163 |
+| Greedy instruction exact match | 0/27 | 0/27 |
+| Teacher-forced KL per response token (nats) | 0 | 1.19695 |
+
+Raw preference accuracy improved slightly (22 to 24 correct out of 54), but
+the selected policy degraded instruction likelihood and did not generalize
+in the relative preference objective. KL uses supplied candidate contexts,
+not sampled policy trajectories. This is a single synthetic run, not a
+claim that DPO improves model quality. The checkpoint reload and frozen
+reference checks passed; throughput was 486 training pairs/s.
+
 ## Roadmap
 
 | Milestone | Scope |
@@ -89,10 +115,10 @@ independent ground-truth evaluation. No hyperparameter tuning on test data.
 | v0.1 | Foundation and pre-alignment baseline (implemented) |
 | v0.2 | Supervised fine-tuning and LoRA (implemented) |
 | v0.3 | Preferences and reward modeling (implemented) |
-| v0.4 | DPO |
+| v0.4 | DPO (implemented) |
 | v0.5 | PPO |
 | v0.6 | GRPO |
 | v0.7 | Comparative evaluation and reward hacking experiments |
 | v1.0 | Profiling, Docker, CI and documentation |
 
-No external model, paid API or GPU required for v0.1–v0.3.
+No external model, paid API or GPU required for v0.1–v0.4.

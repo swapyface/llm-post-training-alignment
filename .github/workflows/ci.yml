@@ -38,3 +38,10 @@ jobs:
         with:
           name: reward-${{ matrix.python-version }}
           path: results/reward.json
+      - name: DPO smoke
+        run: llm-align-dpo --sft results/sft/sft-full.pt --steps 20 --batch 4 --eval-every 10 --checkpoint results/dpo.pt --output results/dpo.json
+      - name: Upload DPO report
+        uses: actions/upload-artifact@v4
+        with:
+          name: dpo-${{ matrix.python-version }}
+          path: results/dpo.json
