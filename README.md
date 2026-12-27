@@ -1,5 +1,7 @@
 # LLM Post-Training & Alignment Framework
 
+[![CI](https://github.com/swapyface/llm-post-training-alignment/actions/workflows/ci.yml/badge.svg)](https://github.com/swapyface/llm-post-training-alignment/actions/workflows/ci.yml)
+
 A CPU-first PyTorch research sandbox for implementing and comparing language-model
 post-training algorithms from first principles. It covers supervised fine-tuning,
 LoRA, preference reward modeling, DPO, PPO, GRPO, and reward-misspecification audits,
@@ -162,3 +164,13 @@ serving or human-feedback dataset is implemented. CPU timings are hardware-
 and workload-dependent; tensor accounting is not peak RSS or GPU memory.
 
 See [CHANGELOG](CHANGELOG.md) for the milestone history.
+
+## Benchmark visualization and demonstration
+
+![Measured benchmark chart](docs/benchmark-chart.svg)
+
+Source: [benchmarks/evaluation-cpu-reference.json](benchmarks/evaluation-cpu-reference.json). Synthetic held-out tasks; strict exact match was 0/81 for every policy.
+
+[Watch the short demonstration / benchmark walkthrough](docs/demo.mp4). See [demonstration notes](docs/demo.md) for reproduction and scope.
+
+[Security policy](SECURITY.md) · [Contributing](CONTRIBUTING.md)
