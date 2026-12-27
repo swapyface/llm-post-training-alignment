@@ -1,5 +1,9 @@
 # Architecture and design contracts
 
+![System overview](architecture.svg)
+
+Full SFT and LoRA are separate branches. DPO, PPO and GRPO each start independently from SFT rather than a sequential algorithm chain. PPO/GRPO use correctness proxy reward by default and optionally a learned reward. Held-out evaluation includes baseline, SFT, LoRA and online policies; validation selection is separate from final test reporting.
+
 The README diagram shows independent policy branches rather than a sequential
 DPO -> PPO -> GRPO chain. The framework deliberately keeps orchestration small.
 

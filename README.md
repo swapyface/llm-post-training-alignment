@@ -54,6 +54,10 @@ checkpoint layout and measurement limits.
 
 ## Architecture
 
+![LLM post-training & alignment — system overview](docs/architecture.svg)
+
+Full SFT and LoRA are separate branches. DPO, PPO and GRPO each start independently from SFT rather than a sequential algorithm chain. PPO/GRPO use correctness proxy reward by default and optionally a learned reward. Held-out evaluation includes baseline, SFT, LoRA and online policies; validation selection is separate from final test reporting.
+
 ```mermaid
 flowchart TD
     A[Neutral synthetic corpus] --> B[Byte-level causal decoder]
